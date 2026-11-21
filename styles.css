@@ -666,19 +666,45 @@ p { text-wrap: pretty; }
 .ext-consent p { font-size: 0.86rem; color: var(--muted); max-width: 48ch; }
 .ext-consent a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
 
-/* Terminformular (Zoho Calendar) mit Zwei-Klick-Einbindung */
-.booking { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: clamp(24px, 4vw, 48px); align-items: center; }
-.booking-copy h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
-.booking-copy p { color: var(--muted); margin-top: 12px; max-width: 42ch; }
+/* Terminanfrage (Zoho Calendar) mit Zwei-Klick-Einbindung */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn-ico { width: 18px; height: 18px; flex: none; }
+.booking-section { padding-bottom: clamp(40px, 6vw, 72px); scroll-margin-top: calc(var(--header-h) + 16px); }
+#nachricht { scroll-margin-top: calc(var(--header-h) + 16px); }
+.section-sub { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-bottom: clamp(20px, 3vw, 28px); }
+.booking {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: clamp(28px, 5vw, 64px); align-items: center;
+  background: radial-gradient(60% 120% at 0% 0%, rgba(var(--blue-rgb), 0.14), transparent 70%), var(--bg-2);
+}
+.booking-copy { display: grid; gap: 16px; justify-items: start; }
+.booking-copy h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); }
+.booking-copy > p { color: var(--muted); max-width: 44ch; }
+.steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
+.steps li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; }
+.steps b { display: block; color: var(--text); font-weight: 600; }
+.steps li > span:last-child { color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
+.step-n {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 0.9rem;
+  color: var(--blue-light); background: rgba(var(--blue-rgb), 0.12); border: 1px solid rgba(var(--blue-rgb), 0.35);
+}
 .ext-embed {
-  position: relative; min-height: 360px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line);
-  background: radial-gradient(70% 90% at 80% 0%, rgba(var(--blue-rgb), 0.16), transparent 70%), linear-gradient(160deg, var(--bg-3), var(--bg-2) 60%);
+  position: relative; min-height: 380px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line-2);
+  background: radial-gradient(70% 90% at 80% 0%, rgba(var(--blue-rgb), 0.18), transparent 70%), linear-gradient(160deg, var(--bg-3), var(--bg-2) 60%);
 }
 .ext-embed .ext-consent { position: absolute; }
-.ext-cal:has(iframe) { background: #fff; border-color: var(--line-2); }
-.ext-cal:has(iframe) { min-height: 0; }
+.cal-consent { justify-items: center; text-align: center; gap: 14px; }
+.cal-consent p { max-width: 40ch; }
+.cal-ico { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; color: var(--blue-light); background: rgba(var(--blue-rgb), 0.14); border: 1px solid rgba(var(--blue-rgb), 0.35); }
+.cal-ico svg { width: 30px; height: 30px; }
+.ext-consent .cal-title { font-family: var(--f-display); font-size: 1.25rem; font-weight: 600; color: var(--text); }
+.ext-cal:has(iframe) { min-height: 0; background: #fff; }
 .ext-cal iframe { display: block; width: 100%; height: 340px; border: 0; }
-@media (max-width: 600px) { .ext-cal iframe { height: 400px; } }
+@media (max-width: 600px) {
+  .ext-cal iframe { height: 400px; }
+  .ext-embed .ext-consent { position: relative; }
+  .ext-embed { min-height: 0; }
+  .hero-actions .btn { flex: 1 1 100%; }
+}
 
 /* Kontakt-Aufruf */
 .invite-card {
