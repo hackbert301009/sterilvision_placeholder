@@ -7,7 +7,7 @@
    KONTAKT / SOCIAL LINKS · HIER ANPASSEN
    ============================================================ */
 const SOCIALS = [
-  { label: 'E-Mail',   url: 'mailto:albert.heruth@gmail.com', icon: 'mail' },
+  { label: 'E-Mail',   url: 'mailto:albert.heruth@sterilvision.de', icon: 'mail' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/albert-heruth-37aa74379/', icon: 'linkedin' },
   { label: 'GitHub',   url: 'https://github.com/hackbert301009', icon: 'github' },
 ];
