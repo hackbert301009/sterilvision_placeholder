@@ -154,15 +154,18 @@ function initGsap() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGsap); else initGsap();
 
 /* ── Externe Videos (ARD Mediathek): erst nach Klick laden ── */
-$$('[data-ext-video]').forEach((box) => {
+$$('[data-ext-video], [data-ext-embed]').forEach((box) => {
   const btn = $('[data-ext-load]', box);
   if (!btn) return;
+  const isVideo = box.hasAttribute('data-ext-video');
   btn.addEventListener('click', () => {
     const f = document.createElement('iframe');
     f.src = box.dataset.src;
-    f.title = box.dataset.title || 'Video';
-    f.allow = 'autoplay; fullscreen';
-    f.allowFullscreen = true;
+    f.title = box.dataset.title || (isVideo ? 'Video' : 'Eingebetteter Inhalt');
+    if (isVideo) {
+      f.allow = 'autoplay; fullscreen';
+      f.allowFullscreen = true;
+    }
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     box.replaceChildren(f);
     f.focus();

@@ -595,6 +595,7 @@ p { text-wrap: pretty; }
   font-family: var(--f-display); font-weight: 500; font-stretch: 100%; font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.35; letter-spacing: -0.015em; color: var(--text); max-width: 34ch;
 }
 .press-copy .chip { color: var(--text); }
+.press-copy > .photo { justify-self: stretch; margin-top: 8px; }
 
 /* Fotos mit Vollbild-Knopf */
 .photo { display: grid; gap: 12px; margin: 0; align-content: start; }
@@ -665,6 +666,20 @@ p { text-wrap: pretty; }
 .ext-consent p { font-size: 0.86rem; color: var(--muted); max-width: 48ch; }
 .ext-consent a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
 
+/* Terminformular (Zoho Calendar) mit Zwei-Klick-Einbindung */
+.booking { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: clamp(24px, 4vw, 48px); align-items: center; }
+.booking-copy h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.booking-copy p { color: var(--muted); margin-top: 12px; max-width: 42ch; }
+.ext-embed {
+  position: relative; min-height: 360px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line);
+  background: radial-gradient(70% 90% at 80% 0%, rgba(var(--blue-rgb), 0.16), transparent 70%), linear-gradient(160deg, var(--bg-3), var(--bg-2) 60%);
+}
+.ext-embed .ext-consent { position: absolute; }
+.ext-cal:has(iframe) { background: #fff; border-color: var(--line-2); }
+.ext-cal:has(iframe) { min-height: 0; }
+.ext-cal iframe { display: block; width: 100%; height: 340px; border: 0; }
+@media (max-width: 600px) { .ext-cal iframe { height: 400px; } }
+
 /* Kontakt-Aufruf */
 .invite-card {
   width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
@@ -676,6 +691,7 @@ p { text-wrap: pretty; }
 
 @media (max-width: 860px) {
   .press-grid { grid-template-columns: 1fr; }
+  .booking { grid-template-columns: 1fr; }
   .photo.tall { max-width: 420px; }
   .ext-video { aspect-ratio: auto; min-height: 260px; }
   .ext-consent { position: relative; }
@@ -724,6 +740,12 @@ p { text-wrap: pretty; }
 .pt-lead .photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
 .pt-lead:hover .photo-frame img { transform: scale(1.03); }
 .pt-more { margin-top: 24px; }
+/* Neben vier Listenkarten füllt das Foto der Hauptkarte die volle Höhe */
+@media (min-width: 861px) {
+  .pt-lead { grid-template-rows: minmax(300px, 1fr); grid-auto-rows: auto; align-content: stretch; }
+  .pt-lead .photo-frame { position: relative; aspect-ratio: auto; }
+  .pt-lead .photo-frame img { position: absolute; inset: 0; object-position: right bottom; }
+}
 
 /* Presse-Seite: ohne Übersichtsliste rückt der erste Bericht näher an die Überschrift */
 .media-hero + .media-item { padding-top: clamp(16px, 3vw, 40px); }
