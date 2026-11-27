@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://sterilvision.de/presse.html" />
   <meta property="og:locale" content="de_DE" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preload" href="assets/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/Archivo-Variable-web.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
   {
@@ -216,7 +216,7 @@
         </div>
         <figure class="ext-figure" data-reveal style="--d:.08s">
           <div class="ext-video has-poster" data-ext-video data-src="https://www.ndr.de/fernsehen/sendungen/schleswig-holstein_magazin/shmag-15358~player.html" data-title="NDR Fernsehen, Schleswig-Holstein Magazin: 17-Jähriger entwickelt KI für mehr Sicherheit im OP">
-            <img class="ext-poster" src="assets/img/presse/ndr-2026-11-27-sendung-800.webp" srcset="assets/img/presse/ndr-2026-11-27-sendung-800.webp 800w, assets/img/presse/ndr-2026-11-27-sendung.webp 1280w" sizes="(max-width: 860px) 100vw, 58vw" width="800" height="450" alt="" loading="lazy" decoding="async" />
+            <img class="ext-poster" src="assets/img/presse/ndr-2026-11-27-sendung-800.webp" srcset="assets/img/presse/ndr-2026-11-27-sendung-800.webp 800w, assets/img/presse/ndr-2026-11-27-sendung.webp 1280w" sizes="(max-width: 860px) 100vw, 58vw" width="800" height="450" alt="" fetchpriority="high" decoding="async" />
             <div class="ext-consent">
               <button class="btn btn-primary" type="button" data-ext-load>Video laden (3:03&nbsp;Min.)</button>
               <p>Das Video liegt beim NDR. Erst nach dem Klick wird eine Verbindung zu ndr.de aufgebaut und dabei unter anderem Ihre IP-Adresse übertragen. <a href="datenschutz.html#ndr-video">Mehr zum Datenschutz</a></p>
@@ -260,7 +260,7 @@
         </div>
         <figure class="photo tall" data-zoom data-reveal style="--d:.08s">
           <div class="photo-frame">
-            <a href="assets/img/presse/gruendungswelle-2026-scheck.webp"><img src="assets/img/presse/gruendungswelle-2026-scheck-800.webp" srcset="assets/img/presse/gruendungswelle-2026-scheck-800.webp 600w, assets/img/presse/gruendungswelle-2026-scheck.webp 1200w" sizes="(max-width: 860px) 420px, 460px" width="600" height="800" alt="Albert Heruth im schwarzen SterilVision-Polo hält vor der Wand mit den Logos von Gründungswelle, FH Westküste und Sparkasse Westholstein den Scheck über 3.000 Euro, ausgestellt am 19.11.2026 in Heide." decoding="async" /></a>
+            <a href="assets/img/presse/gruendungswelle-2026-scheck.webp"><img src="assets/img/presse/gruendungswelle-2026-scheck-800.webp" srcset="assets/img/presse/gruendungswelle-2026-scheck-800.webp 600w, assets/img/presse/gruendungswelle-2026-scheck.webp 1200w" sizes="(max-width: 860px) 420px, 460px" width="600" height="800" alt="Albert Heruth im schwarzen SterilVision-Polo hält vor der Wand mit den Logos von Gründungswelle, FH Westküste und Sparkasse Westholstein den Scheck über 3.000 Euro, ausgestellt am 19.11.2026 in Heide." loading="lazy" decoding="async" /></a>
           </div>
           <figcaption>Albert Heruth mit dem Scheck über 3.000&nbsp;Euro. <span class="credit">Foto: SterilVision</span></figcaption>
         </figure>
@@ -278,7 +278,7 @@
           </div>
           <figure class="photo cover" data-zoom data-reveal style="--d:.08s">
             <div class="photo-frame">
-              <a href="assets/img/presse/bwki-2026-015.webp"><img src="assets/img/presse/bwki-2026-015.webp" srcset="assets/img/presse/bwki-2026-015-800.webp 800w, assets/img/presse/bwki-2026-015.webp 1500w" sizes="(max-width: 860px) 100vw, 58vw" width="1500" height="1000" alt="Vier Personen auf der Bühne vor der Leinwand mit dem Schriftzug Bundeswettbewerb Künstliche Intelligenz, eine Person hält einen Umschlag." decoding="async" /></a>
+              <a href="assets/img/presse/bwki-2026-015.webp"><img src="assets/img/presse/bwki-2026-015.webp" srcset="assets/img/presse/bwki-2026-015-800.webp 800w, assets/img/presse/bwki-2026-015.webp 1500w" sizes="(max-width: 860px) 100vw, 58vw" width="1500" height="1000" alt="Vier Personen auf der Bühne vor der Leinwand mit dem Schriftzug Bundeswettbewerb Künstliche Intelligenz, eine Person hält einen Umschlag." loading="lazy" decoding="async" /></a>
             </div>
             <figcaption>Verleihung des Sonderpreises auf der Bühne in Tübingen. <span class="credit">Foto: Bundeswettbewerb KI / Ale Zea</span></figcaption>
           </figure>
@@ -440,6 +440,8 @@
       <div class="footer-word" aria-hidden="true"><span class="logo-word"></span></div>
     </div>
   </footer>
+
+  <script src="assets/js/reveal.js"></script>
 
   <script src="vendor/lenis.min.js" defer></script>
   <script src="script.js" defer></script>

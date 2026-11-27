@@ -19,7 +19,7 @@
   <meta property="og:locale" content="de_DE" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="preload" href="assets/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/Archivo-Variable-web.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 
   <script type="application/ld+json">
@@ -239,11 +239,11 @@
           <h2 data-reveal>SterilVision in 30 Sekunden</h2>
         </div>
         <div class="player" data-player data-reveal>
-          <video preload="none" playsinline controls poster="assets/video/sterilvision-film-poster.jpg">
+          <video preload="none" playsinline controls>
             <source src="assets/video/sterilvision-film.mp4" type="video/mp4" />
           </video>
           <button class="player-cover" aria-label="Film abspielen">
-            <img decoding="async" src="assets/video/sterilvision-film-poster.jpg" alt="" loading="lazy" />
+            <img decoding="async" src="assets/video/sterilvision-film-poster.webp" alt="" loading="lazy" />
             <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z"/></svg></span>
           </button>
         </div>
@@ -258,17 +258,17 @@
         </div>
         <div class="cell">
           <div class="tile tile-video big" data-reveal>
-            <video data-lazy muted loop playsinline preload="none" poster="assets/video/anlage-loop-poster.jpg" aria-label="Roboter greift eine Schere aus dem Siebkorb">
+            <video data-lazy muted loop playsinline preload="none" data-poster="assets/video/anlage-loop-poster.webp" aria-label="Roboter greift eine Schere aus dem Siebkorb">
               <source data-src="assets/video/anlage-loop.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="tile tile-video side" data-reveal style="--d:.08s">
-            <video data-lazy muted loop playsinline preload="none" poster="assets/video/anlage-pruefen-poster.jpg" aria-label="Die Schere wird unter dem Kameraring geprüft">
+            <video data-lazy muted loop playsinline preload="none" data-poster="assets/video/anlage-pruefen-poster.webp" aria-label="Die Schere wird unter dem Kameraring geprüft">
               <source data-src="assets/video/anlage-pruefen.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="tile tile-video side" data-reveal style="--d:.16s">
-            <video data-lazy muted loop playsinline preload="none" poster="assets/video/anlage-zelle-poster.jpg" aria-label="Die Prüfzelle in der Totalen">
+            <video data-lazy muted loop playsinline preload="none" data-poster="assets/video/anlage-zelle-poster.webp" aria-label="Die Prüfzelle in der Totalen">
               <source data-src="assets/video/anlage-zelle.mp4" type="video/mp4" />
             </video>
           </div>
@@ -281,20 +281,20 @@
       <div class="wrap voice">
         <div class="voice-stage" data-reveal>
           <div class="player" data-player data-voice="wkk">
-            <video preload="none" playsinline controls poster="assets/video/kimstaedt-poster.jpg">
+            <video preload="none" playsinline controls>
               <source src="assets/video/kimstaedt.mp4" type="video/mp4" />
             </video>
             <button class="player-cover" aria-label="Video von Sebastian Kimstädt abspielen">
-              <img decoding="async" src="assets/video/kimstaedt-poster.jpg" alt="" loading="lazy" />
+              <img decoding="async" src="assets/video/kimstaedt-poster.webp" alt="" loading="lazy" />
               <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z"/></svg></span>
             </button>
           </div>
           <div class="player" data-player data-voice="uksh" hidden>
-            <video preload="none" playsinline controls poster="assets/video/ivanov-poster.jpg">
+            <video preload="none" playsinline controls>
               <source src="assets/video/ivanov.mp4" type="video/mp4" />
             </video>
             <button class="player-cover" aria-label="Video von Gennadii Ivanov abspielen">
-              <img decoding="async" src="assets/video/ivanov-poster.jpg" alt="" loading="lazy" />
+              <img decoding="async" src="assets/video/ivanov-poster.webp" alt="" loading="lazy" />
               <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z"/></svg></span>
             </button>
           </div>
@@ -460,6 +460,8 @@
       <div class="footer-word" aria-hidden="true"><span class="logo-word"></span></div>
     </div>
   </footer>
+
+  <script src="assets/js/reveal.js"></script>
 
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>

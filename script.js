@@ -105,17 +105,7 @@ if (menuBtn) {
   $$('#mobile-menu a').forEach((a) => a.addEventListener('click', closeMenu));
 }
 
-/* ── Reveals (IntersectionObserver, CSS-Übergänge) ──────── */
-(() => {
-  const els = $$('[data-reveal]');
-  if (!('IntersectionObserver' in window) || reduce) { els.forEach((el) => el.classList.add('in')); return; }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  els.forEach((el) => io.observe(el));
-  // Per Tab fokussierte Links nicht unsichtbar lassen
-  document.addEventListener('focusin', (e) => { const r = e.target.closest('[data-reveal]:not(.in)'); if (r) r.classList.add('in'); });
-})();
+/* Reveals: siehe assets/js/reveal.js (ohne defer, damit sie früh starten) */
 
 /* ── GSAP: Hero-Intro ────────── */
 function initGsap() {
@@ -227,6 +217,13 @@ $$('[data-ext-video], [data-ext-embed]').forEach((box) => {
 (() => {
   const vids = $$('video[data-lazy]');
   if (!vids.length) return;
+  const setPoster = (v) => { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; };
+  if (!('IntersectionObserver' in window)) { vids.forEach(setPoster); return; }
+  /* Standbilder etwas früher holen als die Videos */
+  const pio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { setPoster(e.target); pio.unobserve(e.target); } });
+  }, { rootMargin: '800px 0px' });
+  vids.forEach((v) => pio.observe(v));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       const v = e.target;

@@ -15,9 +15,10 @@ Statisch (HTML, CSS, JS), kein Build-Schritt, gehostet über GitHub Pages.
 | `styles.css` | Corporate Design: hell (kühles Klinik-Weiß, Markenfarbe SterilVision-Hellblau `#8fb4f0` als `--brand`), Hero, Footer, Lightbox und Video-Standbilder dunkel. Alle Farben, Schriften und Abstände als Tokens in `:root`, die dunklen Flächen setzen dieselben Tokens neu (Selektorliste direkt unter `:root`, für weitere dunkle Abschnitte Klasse `theme-dark`). Keine festen Farben in neuen Regeln, nur Tokens. Regeln für die Presse-Seite und die Lightbox am Ende der Datei |
 | `script.js` | Smooth Scroll (Lenis), Animationen (GSAP, Reveals), Videos, Stimmen-Umschalter, Zwei-Klick-Video, Menü, Formular. Social-Links oben im Array `SOCIALS` |
 | `assets/js/hero3d.js` | 3D-Partikelschere mit Scanstrahl (three.js) |
+| `assets/js/reveal.js` | Einblendungen beim Scrollen. Ohne `defer` am Ende von `<body>`, damit Inhalte nicht auf GSAP und `script.js` warten |
 | `assets/js/lightbox.js` | Vollbildansicht für `figure[data-zoom]` mit `<dialog>`, Pfeiltasten innerhalb von `[data-gallery]` |
 | `assets/brand/` | Logo als Vektor: `sv-mark.svg`, `sv-wordmark.svg`, `sv-logo.svg` (Farbe über CSS) |
-| `assets/fonts/` | Archivo Variable als woff2 (selbst gehostet, SIL OFL 1.1, Lizenz in `OFL-Archivo.txt`) |
+| `assets/fonts/` | Archivo Variable (selbst gehostet, SIL OFL 1.1, Lizenz in `OFL-Archivo.txt`). Eingebunden ist `Archivo-Variable-web.woff2`: Latein, Gewicht 400 bis 700, Breite 100 bis 112 % (47 KB statt 88 KB). Erzeugt aus `Archivo-Variable.woff2` mit `pyftsubset` und `fonttools varLib.instancer wght=400:700 wdth=100:112`. Wer andere Gewichte oder Breiten braucht, muss die Datei neu erzeugen |
 | `assets/img/`, `assets/img/presse/`, `assets/logos/`, `assets/video/` | Bilder (WebP), Pressefotos, Logos für die Leiste (weiß auf transparent, 160 px hoch, auch NDR und NDR 1 Welle Nord), Videos (H.264, faststart, mit eingebranntem SterilVision-Wasserzeichen) |
 | `vendor/` | GSAP 3.15.1 (ScrollTrigger, SplitText), Lenis 1.3.27, three.js 0.187.0 |
 | `docs/relaunch-2026/` | Planung, Recherchen, ToDos |
