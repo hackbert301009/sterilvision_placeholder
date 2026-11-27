@@ -12,7 +12,7 @@ Statisch (HTML, CSS, JS), kein Build-Schritt, gehostet über GitHub Pages.
 | `llms.txt` | Kurzfakten für KI-Suchmaschinen. Bei inhaltlichen Änderungen zusammen mit dem Abschnitt „Über das Projekt“ und den strukturierten Daten (JSON-LD in `index.html`, `presse.html`) pflegen |
 | `kontakt.html` | Kontaktformular (Formspree) mit Einwilligung, Terminformular von Zoho Calendar (`#termin`) als Zwei-Klick-Einbindung über `[data-ext-embed]` |
 | `impressum.html`, `datenschutz.html` | Rechtliches |
-| `styles.css` | Corporate Design (dunkel). Alle Farben, Schriften und Abstände als Tokens in `:root`. Regeln für die Presse-Seite und die Lightbox am Ende der Datei |
+| `styles.css` | Corporate Design: hell (kühles Klinik-Weiß, Markenfarbe SterilVision-Hellblau `#8fb4f0` als `--brand`), Hero, Footer, Lightbox und Video-Standbilder dunkel. Alle Farben, Schriften und Abstände als Tokens in `:root`, die dunklen Flächen setzen dieselben Tokens neu (Selektorliste direkt unter `:root`, für weitere dunkle Abschnitte Klasse `theme-dark`). Keine festen Farben in neuen Regeln, nur Tokens. Regeln für die Presse-Seite und die Lightbox am Ende der Datei |
 | `script.js` | Smooth Scroll (Lenis), Animationen (GSAP, Reveals), Videos, Stimmen-Umschalter, Zwei-Klick-Video, Menü, Formular. Social-Links oben im Array `SOCIALS` |
 | `assets/js/hero3d.js` | 3D-Partikelschere mit Scanstrahl (three.js) |
 | `assets/js/lightbox.js` | Vollbildansicht für `figure[data-zoom]` mit `<dialog>`, Pfeiltasten innerhalb von `[data-gallery]` |

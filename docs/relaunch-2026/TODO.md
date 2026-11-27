@@ -12,6 +12,13 @@ Leitlinie: weniger Dekoration, mehr Beleg, eine bewusste typografische Entscheid
 - [x] Datenschutzerklärung nennt wieder GSAP, ScrollTrigger, SplitText, Lenis und three.js (alles lokal) und den ARD-Abschnitt mit Verweis auf die Seite Presse
 - Die Punkte unter „Redesign 15.11.2026“ und „Ganze Seite: KI-Look abbauen“ gelten damit nicht mehr für das Design, nur noch als Ideensammlung
 
+## Helles Design 27.11.2026 (Branch `design/hell-klinik`)
+
+- [x] Auf Wunsch des Nutzers: Inhalte hell (Klinik-Look), SterilVision-Hellblau `#8fb4f0` als Markenfarbe (`--brand`), Hero mit 3D-Partikelschere und Footer bleiben dunkel. Alle Effekte bleiben (3D, GSAP, SplitText, Lenis, Grain, Hintergrund-Icons, Anlage-Kacheln)
+- [x] Umsetzung nur über Tokens: helle Werte in `:root`, dunkle Flächen setzen dieselben Tokens neu. Kopf auf der Startseite über dem Hero dunkel, beim Scrollen hell
+- [x] Logo-Leiste: weiße Logos per `filter: brightness(0)` dunkel auf hellem Grund
+- [ ] Nach Freigabe durch den Nutzer in `main` mergen
+
 ## NDR-Beiträge und Presse-Struktur 27.11.2026
 
 - [x] `presse.html`: Beitrag im Schleswig-Holstein Magazin (NDR Fernsehen, 27.11.2026, 19:30 Uhr, 3:03 Min., abrufbar bis 27.11.2028) als Zwei-Klick-Video mit lokalem Standbild, Artikel von Marian Schäfer auf ndr.de mit Foto und Zitat von Manuela Eichert (Westküstenkliniken)
