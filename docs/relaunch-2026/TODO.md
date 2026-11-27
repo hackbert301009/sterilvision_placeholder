@@ -12,6 +12,14 @@ Leitlinie: weniger Dekoration, mehr Beleg, eine bewusste typografische Entscheid
 - [x] Datenschutzerklärung nennt wieder GSAP, ScrollTrigger, SplitText, Lenis und three.js (alles lokal) und den ARD-Abschnitt mit Verweis auf die Seite Presse
 - Die Punkte unter „Redesign 15.11.2026“ und „Ganze Seite: KI-Look abbauen“ gelten damit nicht mehr für das Design, nur noch als Ideensammlung
 
+## NDR-Beiträge und Presse-Struktur 27.11.2026
+
+- [x] `presse.html`: Beitrag im Schleswig-Holstein Magazin (NDR Fernsehen, 27.11.2026, 19:30 Uhr, 3:03 Min., abrufbar bis 27.11.2028) als Zwei-Klick-Video mit lokalem Standbild, Artikel von Marian Schäfer auf ndr.de mit Foto und Zitat von Manuela Eichert (Westküstenkliniken)
+- [x] Filter nach Art des Auftritts (`data-kind`), Auswahl teilbar über `?art=…`, ohne JavaScript alles sichtbar
+- [x] Startseite: NDR als Hauptkarte unter `#medien`, Gründungswelle als Listenkarte; NDR und NDR 1 Welle Nord in der Logo-Leiste
+- [x] Datenschutz: Abschnitt `#ndr-video`; JSON-LD, `llms.txt`, `sitemap.xml` aktualisiert
+- [ ] NDR um Logo-Freigabe bitten
+
 ## Navigation und Presse-Verknüpfung 15.11.2026
 
 Konzept und Quellen: [PRESSE-VERKNUEPFUNG-2026.md](PRESSE-VERKNUEPFUNG-2026.md)

@@ -25,10 +25,12 @@ Kurzfassung der Recherche (Muster im Web, Code, Barrierefreiheit, Recht) und was
 
 - Ankündigungsleiste über dem Kopf, Toast oder Pop-up: wirkt wie Shop oder Werbung, stört Hero und Mobilansicht.
 - Zitat-Karussell oder laufende Leiste: wird übersehen, automatische Bewegung über 5 s braucht eine Pause-Funktion (WCAG 2.2.2).
-- Logos von NDR, Mitteldeutscher Rundfunk (MDR) und Boyens Medien als „Bekannt aus“-Leiste: Der Name als Text genügt (BGH I ZR 33/10). Eine öffentliche Logo-Freigabe der Sender wurde nicht gefunden.
+- Logos von NDR, Mitteldeutscher Rundfunk (MDR) und Boyens Medien als „Bekannt aus“-Leiste: Der Name als Text genügt (BGH I ZR 33/10). Eine öffentliche Logo-Freigabe der Sender wurde nicht gefunden. Nachtrag 27.11.2026: Auf Wunsch des Nutzers stehen NDR und NDR 1 Welle Nord jetzt doch in der Logo-Leiste der Startseite (Vorlagen von Wikimedia Commons, dort als gemeinfrei markiert; Markenrecht bleibt davon unberührt, Freigabe des NDR liegt nicht vor).
 - „Bekannt aus“ als Formulierung: „In den Medien“ ist sachlicher. Wer mit Medien wirbt, sollte je Medium die Fundstelle nennen (OLG Hamburg 15 U 108/22), deshalb verlinkt jede Karte auf ihren Abschnitt.
 
 ## Offen
+
+- NDR um Erlaubnis für die Logos von NDR und NDR 1 Welle Nord in der Leiste bitten (seit 27.11.2026 eingebunden).
 
 - Stations-Chip „Sonderpreis und Presse“ endgültig weglassen? Empfehlung: ja.
 - `assets/logos/boyens.webp` im Marquee: Boyens Medien kurz um Erlaubnis fragen.

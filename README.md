@@ -8,7 +8,7 @@ Statisch (HTML, CSS, JS), kein Build-Schritt, gehostet über GitHub Pages.
 | Datei / Ordner | Inhalt |
 |---|---|
 | `index.html` | Startseite (Live-Design): Hero mit 3D-Partikelschere, Headline, Filmknopf und Faktenzeile (Stand, Team, Schutzrecht), Finale (BWKI-Karte verlinkt auf `presse.html#bwki`), BWKI-Film, Anlage-Videos als Kacheln, Klinikstimmen (WKK, UKSH), Team, Abschnitt „In den Medien“ (`#medien`, Teaser-Karten mit Datum und Link auf den jeweiligen Bericht), Wegbegleiter |
-| `presse.html` | Presse im dunklen Design: Existenzgründungspreis „Gründungswelle“ 2026 (Fotos mit eingebranntem SterilVision-Wasserzeichen), BWKI-Sonderpreis mit Fotos, NDR, Mitteldeutscher Rundfunk (MDR) mit Zwei-Klick-Video, Boyens Medien, Vortrag Juli 2026, Gebrauchsmuster, Kontakt-Aufruf. Alle Fotos mit Vollbildansicht. Neue Berichte als eigenen Abschnitt mit `id` eintragen, Datum und Medium im ersten Satz als `<time>`, und auf der Startseite unter `#medien` als Karte ergänzen. Fotocredit BWKI immer „Foto: Bundeswettbewerb KI / Ale Zea“ |
+| `presse.html` | Presse im dunklen Design, neuester Auftritt zuerst: NDR Fernsehen (Schleswig-Holstein Magazin, Zwei-Klick-Video mit eigenem Standbild), Artikel auf ndr.de, Existenzgründungspreis „Gründungswelle“ 2026, BWKI-Sonderpreis mit Fotos, NDR 1 Welle Nord und ndr.de, Mitteldeutscher Rundfunk (MDR) mit Zwei-Klick-Video, Boyens Medien, Vortrag Juli 2026, Gebrauchsmuster, Kontakt-Aufruf. Filter oben nach Art (Fernsehen, Online, Radio, Zeitung, Auszeichnungen, Projekt), siehe „Neuen Auftritt eintragen“ |
 | `llms.txt` | Kurzfakten für KI-Suchmaschinen. Bei inhaltlichen Änderungen zusammen mit dem Abschnitt „Über das Projekt“ und den strukturierten Daten (JSON-LD in `index.html`, `presse.html`) pflegen |
 | `kontakt.html` | Kontaktformular (Formspree) mit Einwilligung, Terminformular von Zoho Calendar (`#termin`) als Zwei-Klick-Einbindung über `[data-ext-embed]` |
 | `impressum.html`, `datenschutz.html` | Rechtliches |
@@ -18,9 +18,16 @@ Statisch (HTML, CSS, JS), kein Build-Schritt, gehostet über GitHub Pages.
 | `assets/js/lightbox.js` | Vollbildansicht für `figure[data-zoom]` mit `<dialog>`, Pfeiltasten innerhalb von `[data-gallery]` |
 | `assets/brand/` | Logo als Vektor: `sv-mark.svg`, `sv-wordmark.svg`, `sv-logo.svg` (Farbe über CSS) |
 | `assets/fonts/` | Archivo Variable als woff2 (selbst gehostet, SIL OFL 1.1, Lizenz in `OFL-Archivo.txt`) |
-| `assets/img/`, `assets/img/presse/`, `assets/logos/`, `assets/video/` | Bilder (WebP), Pressefotos, Partnerlogos, Videos (H.264, faststart, mit eingebranntem SterilVision-Wasserzeichen) |
+| `assets/img/`, `assets/img/presse/`, `assets/logos/`, `assets/video/` | Bilder (WebP), Pressefotos, Logos für die Leiste (weiß auf transparent, 160 px hoch, auch NDR und NDR 1 Welle Nord), Videos (H.264, faststart, mit eingebranntem SterilVision-Wasserzeichen) |
 | `vendor/` | GSAP 3.15.1 (ScrollTrigger, SplitText), Lenis 1.3.27, three.js 0.187.0 |
 | `docs/relaunch-2026/` | Planung, Recherchen, ToDos |
+
+## Neuen Auftritt eintragen
+1. In `presse.html` einen neuen Abschnitt `<section class="section media-item" id="…" data-kind="…">` ganz oben über dem bisher neuesten einfügen. `data-kind` enthält eine oder mehrere Arten: `fernsehen`, `online`, `radio`, `zeitung`, `auszeichnung`, `projekt`. Der Filter zeigt nur Arten, die es gibt.
+2. Überschrift ist der Originaltitel in „…“, im ersten Satz Medium und Datum als `<time>`, ein Link zur Quelle.
+3. Bilder als WebP in `assets/img/presse/` (`name.webp` groß, `name-800.webp` klein), immer mit `width`, `height`, `alt` und Credit (`<span class="credit">`). Fremde Bilder mit Quelle laut Anbieter, z. B. „Foto: NDR, Marian Schäfer“. Fotocredit BWKI immer „Foto: Bundeswettbewerb KI / Ale Zea“.
+4. Videos anderer Anbieter nur als Zwei-Klick-Einbindung (`data-ext-video`) und mit Abschnitt in `datenschutz.html`.
+5. Strukturierte Daten (JSON-LD oben in `presse.html`) ergänzen, auf der Startseite unter `#medien` eine Karte setzen, `llms.txt` und `sitemap.xml` (`lastmod`) anpassen.
 
 ## Navigation
 Kopf auf allen Seiten gleich: Startseite, Presse und Button Kontakt, aktive Seite mit `aria-current="page"`. Mobil bleibt „Presse“ im Kopf sichtbar, dazu das Menü mit drei Einträgen. Abschnittslinks der Startseite stehen nur im Footer („Auf der Startseite“). Hintergrund: [docs/relaunch-2026/PRESSE-VERKNUEPFUNG-2026.md](docs/relaunch-2026/PRESSE-VERKNUEPFUNG-2026.md)

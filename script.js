@@ -153,7 +153,7 @@ function initGsap() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGsap); else initGsap();
 
-/* ── Externe Videos (ARD Mediathek): erst nach Klick laden ── */
+/* ── Externe Videos (ARD Mediathek, NDR): erst nach Klick laden ── */
 $$('[data-ext-video], [data-ext-embed]').forEach((box) => {
   const btn = $('[data-ext-load]', box);
   if (!btn) return;
@@ -171,6 +171,50 @@ $$('[data-ext-video], [data-ext-embed]').forEach((box) => {
     f.focus();
   });
 });
+
+/* ── Presse: Berichte nach Art filtern ──────────────────────
+   Ohne JavaScript bleibt der Filter verborgen und alle Berichte
+   sind sichtbar. Auswahl steht als ?art=… in der Adresse.       */
+(() => {
+  const bar = $('[data-press-filter]');
+  if (!bar) return;
+  const items = $$('.media-item[data-kind]');
+  const status = $('[data-press-status]');
+  const buttons = $$('button[data-filter]', bar);
+  const kinds = (el) => el.dataset.kind.split(/\s+/);
+
+  buttons.forEach((b) => {
+    const f = b.dataset.filter;
+    if (f !== 'alle' && !items.some((el) => kinds(el).includes(f))) b.hidden = true;
+  });
+
+  const apply = (f, push) => {
+    if (!buttons.some((b) => b.dataset.filter === f && !b.hidden)) f = 'alle';
+    let n = 0;
+    items.forEach((el) => {
+      const show = f === 'alle' || kinds(el).includes(f);
+      el.hidden = !show;
+      if (show) n++;
+    });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+    if (status) status.textContent = `${n} ${n === 1 ? 'Eintrag' : 'Einträge'}`;
+    if (push) {
+      const url = new URL(location.href);
+      if (f === 'alle') url.searchParams.delete('art'); else url.searchParams.set('art', f);
+      url.hash = '';
+      history.replaceState(null, '', url);
+    }
+    if (hasGsap()) ScrollTrigger.refresh();
+  };
+
+  bar.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-filter]');
+    if (b) apply(b.dataset.filter, true);
+  });
+  bar.hidden = false;
+  const start = new URLSearchParams(location.search).get('art');
+  if (start) apply(start, false);
+})();
 
 /* ── Logo-Band nur animieren, wenn es zu sehen ist ──────── */
 (() => {
