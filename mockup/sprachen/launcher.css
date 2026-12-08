@@ -1,0 +1,292 @@
+/* ───────────────────────────────────────────────────────────
+   STERILVISION · Sprachauswahl (Mockup)
+   Hell und reduziert: links Titel und fünf Sprachen auf Haarlinien,
+   rechts eine echte Aufnahme aus dem Prototyp (Standbild sofort, Film
+   blendet sich ein), darunter zwei Einblicke (Team, KI-Befund).
+   Eine einzige Handlung: Sprache wählen.
+   Kein sichtbarer Text unter 16px, an keiner Stelle.
+   Keine Nummern, Kürzel oder Marker: die Browsersprache steht kräftiger.
+   Farbe nur für Zustand (Fokus, gewählt). Gelb nur im Modell.
+   ─────────────────────────────────────────────────────────── */
+
+@font-face { font-family: 'Archivo'; src: url('../../assets/fonts/Archivo-Variable-web.woff2') format('woff2'); font-weight: 400 700; font-stretch: 100% 112%; font-style: normal; font-display: swap; }
+
+@view-transition { navigation: auto; }
+
+:root {
+  --paper: #f4f6f7;
+  --white: #ffffff;
+  --ink: #0c1b2e;
+  --ink-2: #475a71;
+  --faint: #536479;
+  --rule: rgba(12, 27, 46, 0.12);
+  --rule-strong: rgba(12, 27, 46, 0.32);
+  --accent: #2f6db8;
+
+  --m: clamp(20px, 4vw, 64px);
+  --col: clamp(380px, 37vw, 540px);
+  --row: clamp(52px, 7vh, 64px);
+  --top: 64px;
+  --gap: clamp(40px, 6vw, 112px);
+
+  --f: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); }
+body {
+  min-height: 100svh; background: var(--paper); color: var(--ink);
+  font-family: var(--f); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+::selection { background: rgba(47, 109, 184, 0.18); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.logo-mark, .logo-word {
+  display: block; background: currentColor;
+  -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat;
+}
+.logo-mark { --src: url('../../assets/brand/sv-mark.svg'); aspect-ratio: 450 / 314; }
+.logo-word { --src: url('../../assets/brand/sv-wordmark.svg'); aspect-ratio: 848 / 93; }
+
+/* Platzhalter aller Sprachen im selben Rasterfeld: nichts verschiebt sich */
+.gs { display: grid; }
+.gs > * { grid-area: 1 / 1; }
+.gs > .ghost { visibility: hidden; pointer-events: none; }
+
+/* ── Bühne ────────────────────────────────────────────────── */
+/* Echte Aufnahme: Standbild steht sofort, der Film blendet sich darüber */
+.stage {
+  grid-area: stage; position: relative; overflow: hidden;
+  min-height: 220px; margin: 8px 0 24px;
+  background: #d9e0e6; border-radius: 2px;
+}
+.stage-still, .stage-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  max-width: none; object-fit: cover; object-position: 40% 50%;
+}
+.stage-video { opacity: 0; transition: opacity 0.9s var(--ease); }
+.stage.is-live .stage-video { opacity: 1; }
+
+/* ── Seite ────────────────────────────────────────────────── */
+.page {
+  position: relative; z-index: 1;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  grid-template-rows: var(--top) minmax(0, 1fr) auto auto;
+  grid-template-areas: "top top" "main stage" "main teas" "foot foot";
+  column-gap: var(--gap);
+  height: 100svh; min-height: 560px;
+  padding: 0 var(--m) env(safe-area-inset-bottom);
+}
+
+.top { grid-area: top; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+.brand .logo-mark { width: 34px; color: var(--accent); view-transition-name: sv-mark; }
+.brand .logo-word { width: 132px; }
+
+.main { grid-area: main; align-self: center; width: var(--col); padding: 32px 0 40px; }
+
+.title {
+  font-size: clamp(2.25rem, 3.55vw, 3.75rem);
+  font-weight: 600; font-stretch: 108%;
+  letter-spacing: -0.035em; line-height: 0.98;
+  text-wrap: balance;
+}
+.h1-row { display: block; }
+.h1-soft { color: var(--ink-2); font-weight: 400; }
+@media (min-width: 901px) { .h1-row { white-space: nowrap; } }
+
+.line {
+  margin-top: 20px; max-width: 42ch;
+  font-size: 1.0625rem; line-height: 1.45; color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.choose { margin-top: clamp(28px, 6vh, 64px); }
+
+.langs { border-top: 1px solid var(--rule); }
+.langs li { border-bottom: 1px solid var(--rule); }
+.lang {
+  position: relative;
+  display: grid; grid-template-columns: 1fr 24px; align-items: center; gap: 0 12px;
+  height: var(--row);
+}
+/* Haarlinien oben und unten werden kräftiger: über die Trennlinien gelegt, ohne Versatz */
+.lang::after {
+  content: ''; position: absolute; inset: -1px 0;
+  border-block: 1px solid var(--rule-strong);
+  opacity: 0; transition: opacity 0.16s var(--ease);
+  pointer-events: none;
+}
+.lang-name {
+  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+  font-weight: 420; font-stretch: 106%; letter-spacing: -0.015em; line-height: 1;
+  transition: transform 0.16s var(--ease);
+}
+/* Browsersprache: kräftiger gesetzt, Text für Screenreader */
+.lang.is-rec .lang-name { font-weight: 620; }
+.lang-arrow {
+  width: 16px; height: 16px; justify-self: end; color: var(--accent);
+  opacity: 0; transform: translateX(-6px);
+  transition: opacity 0.16s var(--ease), transform 0.16s var(--ease);
+}
+.lang:hover::after, .lang:focus-visible::after, .lang.is-picked::after { opacity: 1; }
+.lang:hover .lang-name, .lang:focus-visible .lang-name, .lang.is-picked .lang-name { transform: translateX(8px); }
+.lang:hover .lang-arrow, .lang:focus-visible .lang-arrow, .lang.is-picked .lang-arrow { opacity: 1; transform: none; }
+.lang:focus-visible { outline-offset: 2px; }
+
+/* Gewählt: Balken links, die anderen Zeilen treten zurück */
+.lang.is-picked::before { content: ''; position: absolute; left: -14px; top: 10px; bottom: 10px; width: 2px; background: var(--accent); }
+.langs li { transition: opacity 0.2s var(--ease); }
+.langs:has(.is-picked) li:not(:has(.is-picked)) { opacity: 0.35; }
+/* Breit: beim Wählen tritt die Textspalte zurück, nur die gewählte Zeile bleibt */
+@media (min-width: 901px) {
+  .main > *, .choose > :not(.langs) { transition: opacity 0.25s var(--ease); }
+  .page.is-leaving .main > :not(.choose),
+  .page.is-leaving .choose > :not(.langs),
+  .page.is-leaving .langs li:not(:has(.is-picked)) { opacity: 0; }
+}
+
+.remember {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-top: 16px; min-height: 32px;
+  font-size: 1rem; color: var(--ink-2); cursor: pointer;
+}
+.remember input {
+  appearance: none; flex: none; width: 16px; height: 16px; margin: 0;
+  border: 1px solid var(--ink-2); border-radius: 2px; background: var(--white);
+  display: grid; place-content: center; cursor: pointer;
+}
+.remember input::after {
+  content: ''; width: 8px; height: 8px; background: var(--accent);
+  transform: scale(0); transition: transform 0.12s var(--ease);
+}
+.remember input:checked { border-color: var(--accent); }
+.remember input:checked::after { transform: scale(1); }
+.remember input:focus-visible { outline-offset: 3px; }
+
+/* ── Einblicke ────────────────────────────────────────────── */
+/* Unter der Aufnahme. Keine Links, keine Hover-Effekte:
+   Bilder machen neugierig, gewählt wird links. */
+.teasers { grid-area: teas; padding: 0 0 24px; cursor: default; }
+.t-head {
+  font-size: 1rem; font-weight: 500; line-height: 1.4; color: var(--ink-2);
+  padding-top: 14px; margin-bottom: 16px; border-top: 1px solid var(--rule);
+}
+.t-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; }
+.t-media {
+  position: relative; height: clamp(130px, 21vh, 210px); overflow: hidden;
+  background: #e3e8ec; border-radius: 2px;
+}
+.t-media img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  max-width: none; object-fit: cover;
+}
+.t-team img { object-position: 50% 22%; }
+.t-ai img { object-position: 74% 50%; }
+.t-label {
+  margin-top: 12px;
+  font-size: 1.125rem; font-weight: 560; line-height: 1.3; letter-spacing: -0.005em;
+}
+.t-sub { margin-top: 2px; font-size: 1rem; line-height: 1.4; color: var(--ink-2); }
+.t-credit { margin-top: 2px; font-size: 1rem; line-height: 1.4; color: var(--faint); }
+
+/* ── Fuß ──────────────────────────────────────────────────── */
+.foot {
+  grid-area: foot;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 48px; border-top: 1px solid var(--rule);
+}
+/* Rechtliches in der Browsersprache, wechselt beim Zeigen nicht mit */
+.legal { font-size: 1rem; color: var(--faint); display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.legal a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--faint); }
+.legal a:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+/* Film anhalten: oben rechts auf der Aufnahme (WCAG 2.2.2) */
+.motion {
+  position: absolute; top: 12px; right: 12px; z-index: 1;
+  width: 44px; height: 44px; display: grid; place-content: center;
+  border-radius: 2px; background: var(--white); color: var(--ink);
+  border: 1px solid var(--rule);
+  transition: border-color 0.16s;
+}
+.motion:hover { border-color: var(--rule-strong); }
+.motion svg { width: 20px; height: 20px; }
+.motion .i-play, .motion[aria-pressed="true"] .i-pause { display: none; }
+.motion[aria-pressed="true"] .i-play { display: block; }
+.motion[hidden] { display: none; }
+
+/* ── Ablauf beim Laden: Bühne, dann Titel, dann Zeilen ───── */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fade { from { opacity: 0; } }
+.js .title .h1-row { animation: rise 0.7s var(--ease) both; }
+.js .title .h1-row + .h1-row { animation-delay: 0.06s; }
+.js .line { animation: fade 0.6s 0.14s var(--ease) both; }
+.js .langs li { animation: rise 0.5s calc(0.2s + var(--i, 0) * 40ms) var(--ease) both; }
+.langs li:nth-child(2) { --i: 1; } .langs li:nth-child(3) { --i: 2; }
+.langs li:nth-child(4) { --i: 3; } .langs li:nth-child(5) { --i: 4; }
+.js .teasers { animation: fade 0.8s 0.45s var(--ease) both; }
+.js .stage { animation: fade 0.8s 0.1s var(--ease) both; }
+
+/* ── Seitenwechsel ────────────────────────────────────────── */
+.page.is-leaving .stage { view-transition-name: sv-window; }
+::view-transition-group(sv-window) { animation-duration: 0.7s; animation-timing-function: var(--ease); }
+::view-transition-group(sv-mark) { animation-duration: 0.6s; animation-timing-function: var(--ease); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.24s; }
+
+/* ── Breite Schirme mit wenig Höhe ───────────────────────── */
+@media (min-width: 901px) and (max-height: 820px) {
+  .line { margin-top: 14px; }
+  .choose { margin-top: 28px; }
+}
+@media (min-width: 901px) and (max-height: 700px) {
+  .line { display: none; }
+  .teasers { display: none; }
+  .stage { margin-bottom: 16px; }
+}
+
+/* ── Schmal: Aufnahme oben, Liste darunter ───────────────── */
+@media (max-width: 900px) {
+  :root { --top: 56px; --col: 100%; --row: 54px; --sh: clamp(150px, calc(100svh - 590px), 44svh); }
+  .page { height: auto; min-height: 100svh; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--top) auto auto auto auto; grid-template-areas: "top" "stage" "main" "teas" "foot"; }
+  .stage { height: var(--sh); min-height: 0; margin: 0 calc(-1 * var(--m)); border-radius: 0; }
+  .main { align-self: start; padding: 16px 0 32px; max-width: 640px; width: 100%; }
+  .title { font-size: clamp(1.875rem, 7.4vw, 2.875rem); }
+  .line { margin-top: 12px; font-size: 1rem; }
+  .teasers { align-self: start; max-width: 640px; width: 100%; padding: 8px 0 40px; }
+  .t-head { font-size: 1.125rem; color: var(--ink); padding-top: 20px; margin-bottom: 20px; }
+  .t-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .t-media { height: auto; aspect-ratio: 3 / 2; }
+  .choose { margin-top: 24px; }
+  .brand .logo-word { width: 116px; }
+  .brand .logo-mark { width: 30px; }
+  .foot { padding: 12px 0; }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  :root { --row: 60px; }
+  .main, .teasers { justify-self: center; }
+  .t-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+}
+@media (hover: none) { .lang-arrow { display: none; } .lang { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  @view-transition { navigation: none; }
+}
+@media (forced-colors: active) {
+  .logo-mark, .logo-word { background: CanvasText; }
+  .lang::after { border-color: CanvasText; }
+  .lang.is-picked::before, .remember input::after { background: Highlight; }
+  .remember input { appearance: auto; }
+  .remember input::after { display: none; }
+}
