@@ -1,8 +1,45 @@
 # ToDos SterilVision Website
 
-Stand: 15.11.2026 (helles Redesign zurückgenommen, Live-Design gilt; frühere Recherche zum Redesign: siehe [RECHERCHE-BRANCHE-AEMP-2026.md](RECHERCHE-BRANCHE-AEMP-2026.md)). Grundlage ist die Recherche in [RECHERCHE-DESIGN-2026.md](RECHERCHE-DESIGN-2026.md) (alle Quellen dort, die wichtigsten hier direkt verlinkt).
+Stand: 09.12.2026, davor 15.11.2026 (helles Redesign zurückgenommen, Live-Design gilt; frühere Recherche zum Redesign: siehe [RECHERCHE-BRANCHE-AEMP-2026.md](RECHERCHE-BRANCHE-AEMP-2026.md)). Grundlage ist die Recherche in [RECHERCHE-DESIGN-2026.md](RECHERCHE-DESIGN-2026.md) (alle Quellen dort, die wichtigsten hier direkt verlinkt).
 
 Leitlinie: weniger Dekoration, mehr Beleg, eine bewusste typografische Entscheidung. Ein einzelnes "KI-Muster" ist kein Problem, die Häufung ist es ([Auswertung von 1.590 Landingpages](https://adriankrebs.ch/blog/design-slop/), [Anthropic: Frontend Aesthetics](https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics), [Anthropic Blog](https://claude.com/blog/improving-frontend-design-through-skills)).
+
+## Sprach-Launcher und Hero mit echten Medien 09.12.2026 (Branch `relaunch/sprach-launcher`)
+
+Stand: Mockup in `mockup/sprachen/` (Launcher, Vorschau, 5 Sprachen), Startseite mit Klinik-Clip statt 3D. Abschlusstest bestanden, nichts online.
+
+Erledigt
+- [x] Launcher hell und schlicht: Überschrift „Die AEMP verdient den besten Blick.“, 5 Sprachen (Deutsch, English, Français, Español, Dansk), Auswahl merken (nur auf Wunsch, localStorage), Tasten 1 bis 5, Zurück-Taste, Übergang in die Vorschau
+- [x] Launcher rechts echter Clip aus dem BWKI-Film (Greifer mit Klemme), darunter Teaser „Unser Team“ (Foto: Bundeswettbewerb KI / Ale Zea) und „Was die KI sieht“ (Heatmap)
+- [x] Startseite: Hero-Clip vom Sichtprüfplatz im Westküstenklinikum Heide statt 3D-Partikelschere, Pause-Taste, eigene Datei `assets/js/hero-video.js`
+- [x] Keine Schrift unter 16 px auf der ganzen Website
+- [x] Alle neuen Bilder und Videos ohne EXIF, XMP und GPS
+- [x] Frühere Launcher-Versionen gesichert: `mockup/sprachen/archiv-beutel/`, 3D-Prüfzelle in `assets/js/pruefzelle3d.js` (zurzeit nicht eingebunden)
+
+- [x] Launcher neu im SterilVision-Design 12.12.2026: Navy `#08101a`, Hellblau `#8fb4f0`, Buttons mit 8px Radius wie auf der Startseite. Bühne randabfallend mit fünf echten Szenen (Greifen und Prüfen als Film aus der Prüfzelle, KI-Befund, Team mit Sonderpreis, NDR Schleswig-Holstein Magazin), Kapitel zum Springen, Anhalten (WCAG 2.2.2), langsames Heranfahren. Sprachen als Buttons statt Haarlinien-Liste. Entfernt: Sucher-Eckmarken, Live-Punkt, Teaser-Kacheln. Grundlage: Abgleich mit Getinge, SteelcoBelimed, Siemens Healthineers, Hesai, German Bionic (Szenen mit je einer Aussage, Sprachwahl als Textliste ohne Flaggen, Belege mit Datum)
+- [ ] Launcher: Klemme-Clip (`mockup/sprachen/media/klemme-*`) wird nicht mehr genutzt, löschen oder ins Archiv
+
+Offen: Entscheidungen
+- [ ] Hero-Text der Startseite: neu „Die AEMP von morgen. Sicher aufbereitet.“ behalten oder zurück zu „Der zweite Blick für jedes Instrument“
+- [ ] 3D-Prüfzelle (Roboter, Industriekamera, Multispektral-Ringlicht, HMI) wieder in den Launcher holen oder `assets/js/pruefzelle3d.js` löschen
+- [ ] Mindestschrift 16 px auf der Live-Seite so lassen oder nur im Launcher
+- [ ] HMI-Sprache im 3D-Modell: Englisch lassen oder Deutsch
+
+Offen: Optimieren
+- [ ] Hero-Clip der Startseite ist leicht unscharf, im Regal Sprühdosen und Tuch. Besseren Ausschnitt suchen oder Standbild nehmen (`~/Downloads/anlage_aktuell.jpg`, `~/Videos/wkk_heide/albert-anlage.jpg`)
+- [ ] Launcher-Clip (Klemme) ist hochskaliert und weich. Schärfere Quelle suchen oder neu filmen
+- [ ] Launcher: Wirkung „will mehr sehen“ weiter stärken, z. B. dritte Kachel oder ruhiger Hintergrund
+- [ ] Meta-Description, og:description, JSON-LD und `llms.txt` an den allgemeineren Auftritt anpassen
+- [ ] Bauteil auf dem Heatmap-Bild prüfen (BM066R, eher Nadelhalter als Pinzette), Alt-Text danach anpassen
+- [ ] Übersetzungen (Französisch, Spanisch, Dänisch) von Muttersprachlern prüfen lassen
+
+Offen: Livegang der Sprachversionen
+- [ ] Echte statische Seiten je Sprache (`/en/`, `/fr/`, `/es/`, `/da/`) statt `vorschau.html?lang=…`, Launcher als `x-default`
+- [ ] Launcher von `noindex` auf `index, follow`, `hreflang` prüfen, `sitemap.xml` ergänzen
+- [ ] Datenschutzerklärung: gespeicherte Sprachwahl (localStorage, nur auf Wunsch) und Klinik-Aufnahme nennen
+- [ ] Mit Klinikum klären, ob der Clip vom Sichtprüfplatz öffentlich genutzt werden darf (laut Film „vom Haus freigegeben“), Bildnachweis festlegen
+- [ ] Nicht mehr genutzte Dateien aufräumen: `assets/js/hero3d.js`, `three.js` in `vendor/` (falls 3D nicht zurückkommt), `mockup/sprachen/archiv-beutel/`
+- [ ] Nach Freigabe in `main` mergen
 
 ## Rücknahme 15.11.2026: zurück zum Live-Design
 
@@ -18,6 +55,10 @@ Leitlinie: weniger Dekoration, mehr Beleg, eine bewusste typografische Entscheid
 - [x] Umsetzung nur über Tokens: helle Werte in `:root`, dunkle Flächen setzen dieselben Tokens neu. Kopf auf der Startseite über dem Hero dunkel, beim Scrollen hell
 - [x] Logo-Leiste: weiße Logos per `filter: brightness(0)` dunkel auf hellem Grund
 - [ ] Nach Freigabe durch den Nutzer in `main` mergen
+
+## Kieler Nachrichten 12.12.2026
+
+- [ ] Neuer Artikel „Teen-Founder: KI beflügelt minderjährige Firmengründer“ (kn-online.de, Lokales Kiel) in `presse.html`, Startseite „In den Medien“, JSON-LD und `llms.txt` aufnehmen. Fehlt noch: Datum, Autor/in, Teaser, ob KN+, Zitate, Bildnachweis (Seite ließ sich nicht automatisch abrufen)
 
 ## NDR-Beiträge und Presse-Struktur 27.11.2026
 

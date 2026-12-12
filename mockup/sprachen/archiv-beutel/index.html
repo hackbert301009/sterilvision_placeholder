@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SterilVision | Sprache wählen, Choose a language</title>
+  <meta name="description" content="SterilVision prüft OP-Instrumente nach der Reinigung mit Roboter, Kamera und KI. Website auf Deutsch, English, Français, Español und Dansk." />
+  <!-- Mockup: nicht indexieren. Im Livebetrieb index, follow -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#08101a" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+
+  <!-- Zielstruktur für den Livegang: eigene URL je Sprache, diese Seite als x-default -->
+  <link rel="alternate" hreflang="de" href="https://sterilvision.de/de/" />
+  <link rel="alternate" hreflang="en" href="https://sterilvision.de/en/" />
+  <link rel="alternate" hreflang="fr" href="https://sterilvision.de/fr/" />
+  <link rel="alternate" hreflang="es" href="https://sterilvision.de/es/" />
+  <link rel="alternate" hreflang="da" href="https://sterilvision.de/da/" />
+  <link rel="alternate" hreflang="x-default" href="https://sterilvision.de/" />
+
+  <link rel="preload" href="../../assets/fonts/Archivo-Variable-web.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../assets/video/anlage-pruefen-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="launcher.css" />
+
+  <!-- Gemerkte Sprache: sofort weiter. ?wahl zeigt diese Seite trotzdem -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sv-lang');
+        var force = /[?&]wahl\b/.test(location.search);
+        // Mit „Zurück“ hierher: nicht wieder weiterleiten, sonst kommt man nie zurück
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var back = nav && nav.type === 'back_forward';
+        if (saved && !force && !back && /^(de|en|fr|es|da)$/.test(saved)) location.replace('vorschau.html?lang=' + saved);
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <!-- Ziel beim Zeigen auf eine Sprache vorab laden (Chromium) -->
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "urls": ["vorschau.html?lang=de", "vorschau.html?lang=en", "vorschau.html?lang=fr", "vorschau.html?lang=es", "vorschau.html?lang=da"],
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <span class="brand" role="img" aria-label="SterilVision">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-word" aria-hidden="true"></span>
+      </span>
+      <p class="status" data-t="status">Forschungsprototyp, kein Medizinprodukt.</p>
+    </header>
+
+    <main class="main">
+      <div class="intro">
+        <!-- Unsichtbare Kopien aller Sprachen (per Skript) halten die Höhe fest: nichts rutscht beim Sprachwechsel -->
+        <div class="say-stack" id="say-stack">
+          <div class="say">
+            <h1><span class="h1-row" data-t="h1.0">Der zweite Blick</span> <span class="h1-row h1-soft" data-t="h1.1">für jedes Instrument.</span></h1>
+            <p class="sub" data-t="sub">Ein Roboter mit Kamera prüft OP-Instrumente nach der Reinigung auf Blut, Proteinreste und Schäden. Die Website ist verpackt. Zur Freigabe fehlt nur noch die Sprache.</p>
+          </div>
+        </div>
+
+        <nav class="choose" aria-labelledby="choose-label">
+          <h2 class="choose-label" id="choose-label" data-t="choose">Sprache wählen</h2>
+          <ul class="langs" role="list">
+            <li><a class="lang" href="vorschau.html?lang=de" hreflang="de" lang="de" data-lang="de" data-key="1">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-rec" hidden>Browsersprache</span>
+              <span class="lang-open" aria-hidden="true">Öffnen</span>
+            </a></li>
+            <li><a class="lang" href="vorschau.html?lang=en" hreflang="en" lang="en" data-lang="en" data-key="2">
+              <span class="lang-name">English</span>
+              <span class="lang-rec" hidden>Browser language</span>
+              <span class="lang-open" aria-hidden="true">Open</span>
+            </a></li>
+            <li><a class="lang" href="vorschau.html?lang=fr" hreflang="fr" lang="fr" data-lang="fr" data-key="3">
+              <span class="lang-name">Français</span>
+              <span class="lang-rec" hidden>Langue du navigateur</span>
+              <span class="lang-open" aria-hidden="true">Ouvrir</span>
+            </a></li>
+            <li><a class="lang" href="vorschau.html?lang=es" hreflang="es" lang="es" data-lang="es" data-key="4">
+              <span class="lang-name">Español</span>
+              <span class="lang-rec" hidden>Idioma del navegador</span>
+              <span class="lang-open" aria-hidden="true">Abrir</span>
+            </a></li>
+            <li><a class="lang" href="vorschau.html?lang=da" hreflang="da" lang="da" data-lang="da" data-key="5">
+              <span class="lang-name">Dansk</span>
+              <span class="lang-rec" hidden>Browsersprog</span>
+              <span class="lang-open" aria-hidden="true">Åbn</span>
+            </a></li>
+          </ul>
+          <label class="remember">
+            <input type="checkbox" id="remember" />
+            <span data-t="remember">Auswahl auf diesem Gerät merken</span>
+          </label>
+        </nav>
+      </div>
+
+      <!-- Die Website als Sterilgutverpackung: Siegelnaht, Sichtfenster, Etikett, Indikator -->
+      <figure class="pouch" id="pouch">
+        <div class="pouch-seal">
+          <svg class="seal-band" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true">
+            <defs><pattern id="rib" width="6" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5h6" stroke="#0c1b2e" stroke-opacity=".16" stroke-width="1"/></pattern></defs>
+            <path d="M0 28 200 6 400 28v16L200 22 0 44z" fill="url(#rib)"/>
+          </svg>
+          <span class="pouch-peel"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2.5M2.5 6 6 2.5 9.5 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="peel">Hier öffnen</span></span>
+        </div>
+        <div class="pouch-body">
+          <div class="pouch-window">
+            <video id="pouch-video" muted loop playsinline preload="metadata"
+                   poster="../../assets/video/anlage-pruefen-poster.webp" aria-hidden="true">
+              <source src="../../assets/video/anlage-pruefen.mp4" type="video/mp4" />
+            </video>
+            <button class="pouch-toggle" id="pouch-toggle" type="button" data-t="pause">Video anhalten</button>
+          </div>
+
+          <figcaption class="pouch-label">
+            <p class="pouch-window-text" id="pouch-window-text" data-t="window">Im Sichtfenster: eine Schere unter Kamera und Ringlicht.</p>
+            <dl class="fields">
+              <div><dt data-t="contents">Inhalt</dt><dd data-t="contentsVal">Prüfzelle, Ablauf, Team, Presse, Kontakt</dd></div>
+              <div><dt data-t="language">Sprache</dt><dd id="field-lang">noch offen</dd></div>
+              <div><dt data-t="origin">Herkunft</dt><dd data-t="originVal">Hemmingstedt, Schleswig-Holstein</dd></div>
+              <div><dt data-t="packed">Verpackt</dt><dd data-t="packedVal">Dezember 2026</dd></div>
+              <div class="field-release"><dt data-t="release">Freigabe</dt><dd id="field-release">ausstehend</dd></div>
+            </dl>
+            <div class="indicator" aria-hidden="true">
+              <span class="indicator-strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="indicator-text" data-t="indicator">Indikator</span>
+            </div>
+          </figcaption>
+        </div>
+      </figure>
+    </main>
+
+    <footer class="foot">
+      <p class="status status-foot" data-t="status">Forschungsprototyp, kein Medizinprodukt.</p>
+      <p class="awards" data-t="awards">1. Platz Gründungswelle 2026, FH Westküste. Sonderpreis Bundeswettbewerb KI 2026, Tübingen.</p>
+      <p class="legal">
+        <a href="../../impressum.html" data-t="legal">Impressum</a>
+        <a href="../../datenschutz.html" data-t="privacy">Datenschutz</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="i18n.js" defer></script>
+  <script src="launcher.js" defer></script>
+</body>
+</html>

@@ -127,7 +127,8 @@ function initGsap() {
       gsap.from(split.words, { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: 0.06, delay: 0.2, onComplete: () => split.revert() });
     });
   }
-  gsap.from('[data-hero]', { y: 24, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, delay: 0.55 });
+  // Text steht sofort (LCP), nur eine kurze Bewegung, danach keine Transformation mehr
+  gsap.from('[data-hero]', { y: 16, duration: 0.9, ease: 'expo.out', stagger: 0.08, delay: 0.1, clearProps: 'transform' });
 
   // Hero-Text beim Scrollen leicht nach oben und ausblenden
   gsap.to('.hero-inner', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'bottom bottom', end: 'bottom top', scrub: true } });

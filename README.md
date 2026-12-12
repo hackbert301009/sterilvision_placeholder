@@ -7,20 +7,23 @@ Statisch (HTML, CSS, JS), kein Build-Schritt, gehostet über GitHub Pages.
 
 | Datei / Ordner | Inhalt |
 |---|---|
-| `index.html` | Startseite (Live-Design): Hero mit 3D-Partikelschere, Headline, Filmknopf und Faktenzeile (Stand, Team, Schutzrecht), Finale (BWKI-Karte verlinkt auf `presse.html#bwki`), BWKI-Film, Anlage-Videos als Kacheln, Klinikstimmen (WKK, UKSH), Team, Abschnitt „In den Medien“ (`#medien`, Teaser-Karten mit Datum und Link auf den jeweiligen Bericht), Wegbegleiter |
+| `index.html` | Startseite (Live-Design): Hero mit echter Aufnahme vom Sichtprüfplatz der AEMP im Westküstenklinikum Heide (Standbild sofort, Video blendet sich ein), Headline, Filmknopf und Faktenzeile (Stand, Team, Schutzrecht), Finale (BWKI-Karte verlinkt auf `presse.html#bwki`), BWKI-Film, Anlage-Videos als Kacheln, Klinikstimmen (WKK, UKSH), Team, Abschnitt „In den Medien“ (`#medien`, Teaser-Karten mit Datum und Link auf den jeweiligen Bericht), Wegbegleiter |
 | `presse.html` | Presse im dunklen Design, neuester Auftritt zuerst: NDR Fernsehen (Schleswig-Holstein Magazin, Zwei-Klick-Video mit eigenem Standbild), Artikel auf ndr.de, Existenzgründungspreis „Gründungswelle“ 2026, BWKI-Sonderpreis mit Fotos, NDR 1 Welle Nord und ndr.de, Mitteldeutscher Rundfunk (MDR) mit Zwei-Klick-Video, Boyens Medien, Vortrag Juli 2026, Gebrauchsmuster, Kontakt-Aufruf. Filter oben nach Art (Fernsehen, Online, Radio, Zeitung, Auszeichnungen, Projekt), siehe „Neuen Auftritt eintragen“ |
 | `llms.txt` | Kurzfakten für KI-Suchmaschinen. Bei inhaltlichen Änderungen zusammen mit dem Abschnitt „Über das Projekt“ und den strukturierten Daten (JSON-LD in `index.html`, `presse.html`) pflegen |
 | `kontakt.html` | Kontaktformular (Formspree) mit Einwilligung, Terminformular von Zoho Calendar (`#termin`) als Zwei-Klick-Einbindung über `[data-ext-embed]` |
 | `impressum.html`, `datenschutz.html` | Rechtliches |
 | `styles.css` | Corporate Design: hell (kühles Klinik-Weiß, Markenfarbe SterilVision-Hellblau `#8fb4f0` als `--brand`), Hero, Footer, Lightbox und Video-Standbilder dunkel. Alle Farben, Schriften und Abstände als Tokens in `:root`, die dunklen Flächen setzen dieselben Tokens neu (Selektorliste direkt unter `:root`, für weitere dunkle Abschnitte Klasse `theme-dark`). Keine festen Farben in neuen Regeln, nur Tokens. Regeln für die Presse-Seite und die Lightbox am Ende der Datei |
 | `script.js` | Smooth Scroll (Lenis), Animationen (GSAP, Reveals), Videos, Stimmen-Umschalter, Zwei-Klick-Video, Menü, Formular. Social-Links oben im Array `SOCIALS` |
-| `assets/js/hero3d.js` | 3D-Partikelschere mit Scanstrahl (three.js) |
+| `assets/js/pruefzelle3d.js` | 3D-Prüfzelle (three.js): gelber Sechsachsroboter, Industriekamera mit multispektralem Ringlicht, HMI. Derzeit nirgends eingebunden (Startseite und Sprachauswahl zeigen echte Aufnahmen), `createStage(host, opts)` |
+| `assets/js/hero-video.js` | Hero-Video der Startseite und der Vorschau: lädt nach dem Laden der Seite `assets/video/hero-aemp.mp4` (1280 × 720) oder auf schmalen Schirmen `hero-aemp-640.mp4` und blendet es über das Standbild, sobald es läuft. Pausiert außerhalb des Heros, in verdeckten Tabs und über den Knopf `#hero-motion` (WCAG 2.2.2). Bei reduzierter Bewegung (auch zur Laufzeit) oder Datensparmodus bleibt das Standbild. `assets/js/hero3d.js` (alte Partikelschere) ist nicht mehr eingebunden |
+| `assets/img/hero/` | Standbilder für den Hero: `hero-aemp-poster.webp` (1280 × 720) und `hero-aemp-poster-640.webp`, erstes Bild des Videos, vorgeladen mit `fetchpriority="high"`. Aufnahme: Sichtprüfplatz der AEMP im Westküstenklinikum Heide (eigene Aufnahme, vom Haus freigegeben), ohne Metadaten |
 | `assets/js/reveal.js` | Einblendungen beim Scrollen. Ohne `defer` am Ende von `<body>`, damit Inhalte nicht auf GSAP und `script.js` warten |
 | `assets/js/lightbox.js` | Vollbildansicht für `figure[data-zoom]` mit `<dialog>`, Pfeiltasten innerhalb von `[data-gallery]` |
 | `assets/brand/` | Logo als Vektor: `sv-mark.svg`, `sv-wordmark.svg`, `sv-logo.svg` (Farbe über CSS) |
 | `assets/fonts/` | Archivo Variable (selbst gehostet, SIL OFL 1.1, Lizenz in `OFL-Archivo.txt`). Eingebunden ist `Archivo-Variable-web.woff2`: Latein, Gewicht 400 bis 700, Breite 100 bis 112 % (47 KB statt 88 KB). Erzeugt aus `Archivo-Variable.woff2` mit `pyftsubset` und `fonttools varLib.instancer wght=400:700 wdth=100:112`. Wer andere Gewichte oder Breiten braucht, muss die Datei neu erzeugen |
 | `assets/img/`, `assets/img/presse/`, `assets/logos/`, `assets/video/` | Bilder (WebP), Pressefotos, Logos für die Leiste (weiß auf transparent, 160 px hoch, auch NDR und NDR 1 Welle Nord), Videos (H.264, faststart, mit eingebranntem SterilVision-Wasserzeichen) |
 | `vendor/` | GSAP 3.15.1 (ScrollTrigger, SplitText), Lenis 1.3.27, three.js 0.187.0 |
+| `mockup/sprachen/` | Sprachauswahl (hell): links Titel und fünf Sprachen, rechts ein echter Film aus dem Prototyp (`media/klemme-960.mp4`, mobil `klemme-640.mp4`, Standbild `klemme-poster.webp`), darunter Team (Foto: Bundeswettbewerb KI / Ale Zea) und KI-Befund. Vorschau je Sprache (`vorschau.html?lang=xx`), Texte in `i18n.js`. Wahl nur nach Einwilligung in `localStorage` (`sv-lang`). Frühere Fassung in `archiv-beutel/` |
 | `docs/relaunch-2026/` | Planung, Recherchen, ToDos |
 
 ## Neuen Auftritt eintragen
@@ -45,7 +48,7 @@ Wenig Text. Keine Gedankenstriche (– oder —) als Satzzeichen, stattdessen Pu
 ```bash
 python -m http.server 8000
 ```
-Dann http://localhost:8000 öffnen. (Direktes Öffnen der Datei zeigt statt 3D-Modell nur das Logo, weil ES-Module einen Server brauchen.)
+Dann http://localhost:8000 öffnen.
 
 ## Deployment (GitHub Pages)
 Settings, Pages, Source: Deploy from a branch, Branch `main`, Ordner `/ (root)`.

@@ -1,0 +1,318 @@
+/* ───────────────────────────────────────────────────────────
+   STERILVISION · Sprachauswahl (Mockup)
+   Im Design der Startseite: tiefes Navy, SterilVision-Hellblau
+   #8fb4f0, Archivo, Buttons mit 8px Radius.
+   Links Titel und fünf Sprachen, rechts eine Bühne aus fünf echten
+   Szenen (Greifen, Prüfen, KI-Befund, Team, Fernsehen) mit Kapiteln.
+   Eine einzige Handlung: Sprache wählen.
+   Kein sichtbarer Text unter 16px. Keine Deko-Ebenen, keine
+   Haarlinien-Listen, kein Glas, kein Leuchten.
+   ─────────────────────────────────────────────────────────── */
+
+@font-face { font-family: 'Archivo'; src: url('../../assets/fonts/Archivo-Variable-web.woff2') format('woff2'); font-weight: 400 700; font-stretch: 100% 112%; font-style: normal; font-display: swap; }
+
+@view-transition { navigation: auto; }
+
+:root {
+  --bg: #08101a;
+  --bg-rgb: 8, 16, 26;
+  --bg-2: #0c1622;
+  --text: #eef4fb;
+  --muted: rgba(238, 244, 251, 0.74);
+  --soft: rgba(238, 244, 251, 0.62);
+  --faint: rgba(238, 244, 251, 0.6);
+  --line: rgba(238, 244, 251, 0.14);
+  --line-2: rgba(238, 244, 251, 0.3);
+  --surface: rgba(150, 190, 240, 0.06);
+  --brand: #8fb4f0;
+  --brand-rgb: 143, 180, 240;
+
+  --m: clamp(20px, 4vw, 64px);
+  --left: clamp(440px, 41vw, 640px);
+  --row: clamp(52px, 6.4vh, 60px);
+  --top: 76px;
+  --r: 8px;
+
+  --f: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body {
+  min-height: 100svh; background: var(--bg); color: var(--text);
+  font-family: var(--f); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+img, svg, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+::selection { background: rgba(var(--brand-rgb), 0.35); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.logo-mark, .logo-word {
+  display: block; background: currentColor;
+  -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat;
+}
+.logo-mark { --src: url('../../assets/brand/sv-mark.svg'); aspect-ratio: 450 / 314; }
+.logo-word { --src: url('../../assets/brand/sv-wordmark.svg'); aspect-ratio: 848 / 93; }
+
+/* Platzhalter aller Sprachen im selben Rasterfeld: nichts verschiebt sich */
+.gs { display: grid; }
+.gs > * { grid-area: 1 / 1; }
+.gs > .ghost { visibility: hidden; pointer-events: none; }
+
+/* ── Seite ────────────────────────────────────────────────── */
+.page {
+  position: relative; isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--left) minmax(0, 1fr);
+  grid-template-rows: var(--top) minmax(0, 1fr) auto;
+  grid-template-areas: "top stage" "main stage" "foot stage";
+  height: 100svh; min-height: 620px;
+}
+
+.top { grid-area: top; display: flex; align-items: center; padding: 0 var(--m); z-index: 2; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--text); }
+.brand .logo-mark { width: 36px; color: var(--brand); view-transition-name: sv-mark; }
+.brand .logo-word { width: 138px; }
+
+/* ── Bühne ────────────────────────────────────────────────── */
+/* Reicht bis an den rechten, oberen und unteren Rand. Links läuft sie
+   weich ins Navy aus, unten trägt ein Verlauf die Bildunterschrift. */
+.stage {
+  grid-area: 1 / 2 / 4 / 3; position: relative; overflow: hidden;
+  margin-left: calc(-1 * clamp(40px, 6vw, 120px));
+  background: var(--bg-2);
+}
+.stage::before, .stage::after { content: ''; position: absolute; z-index: 2; pointer-events: none; }
+.stage::before {
+  inset: 0 auto 0 0; width: 46%;
+  background: linear-gradient(90deg, var(--bg) 0%, rgba(var(--bg-rgb), 0.82) 18%, rgba(var(--bg-rgb), 0.35) 55%, rgba(var(--bg-rgb), 0) 100%);
+}
+.stage::after {
+  inset: auto 0 0 0; height: 48%;
+  background: linear-gradient(0deg, rgba(var(--bg-rgb), 0.92) 0%, rgba(var(--bg-rgb), 0.55) 45%, rgba(var(--bg-rgb), 0) 100%);
+}
+
+.scene { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s var(--ease); }
+.scene.is-active { opacity: 1; z-index: 1; }
+.scene > img, .scene > video {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: var(--pos, 50% 50%);
+  transform-origin: var(--pos, 50% 50%);
+}
+.scene > video { opacity: 0; transition: opacity 0.6s var(--ease); }
+.scene.is-live > video { opacity: 1; }
+/* Langsames Heranfahren über die Dauer der Szene. Die abtretende Szene
+   behält ihren Stand (gleiche Animation, angehalten), damit nichts springt. */
+.js .scene.is-active > *, .js .scene.is-prev > * { animation: push var(--dur, 7s) linear both; }
+.js .scene.is-prev > *, .stage.is-paused .scene > * { animation-play-state: paused; }
+@keyframes push { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+/* ── Szenen: Bildunterschrift und Kapitel ─────────────────── */
+.scenes {
+  grid-area: 2 / 2 / 4 / 3; z-index: 3; align-self: end;
+  padding: 0 var(--m) clamp(24px, 4vh, 40px) clamp(24px, 3vw, 48px);
+}
+.cap { max-width: 34ch; min-height: 5.4em; display: flex; flex-direction: column; justify-content: flex-end; }
+.cap-title {
+  font-size: clamp(1.25rem, 1.7vw, 1.75rem); font-weight: 540; font-stretch: 106%;
+  letter-spacing: -0.012em; line-height: 1.2; text-wrap: balance;
+}
+.cap-sub { margin-top: 8px; font-size: 1rem; line-height: 1.4; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0 16px; }
+.cap-credit { color: var(--faint); }
+.cap-credit:empty { display: none; }
+
+.ctrl { display: flex; align-items: flex-end; gap: 20px; margin-top: 24px; }
+.chapters { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.chapter {
+  width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 12px;
+  padding-top: 8px; text-align: left; color: var(--faint);
+  transition: color 0.25s var(--ease);
+}
+.chapter:hover, .chapter[aria-current="true"] { color: var(--text); }
+.ch-label { font-size: 1rem; font-weight: 500; line-height: 1.25; }
+.ch-bar { position: relative; display: block; height: 3px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
+.ch-bar > span { position: absolute; inset: 0; background: var(--brand); transform-origin: left; transform: scaleX(0); }
+.chapter.is-done .ch-bar > span { transform: scaleX(1); background: rgba(238, 244, 251, 0.55); }
+.chapter:hover .ch-bar { background: rgba(238, 244, 251, 0.5); }
+
+/* Animation anhalten (WCAG 2.2.2), rechts neben den Kapiteln */
+.motion {
+  flex: none; width: 44px; height: 44px; display: grid; place-content: center;
+  border-radius: var(--r); color: var(--text);
+  background: rgba(var(--bg-rgb), 0.5); border: 1px solid var(--line-2);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.motion:hover { border-color: var(--text); background: rgba(var(--bg-rgb), 0.75); }
+.motion svg { width: 20px; height: 20px; }
+.motion .i-play, .motion[aria-pressed="true"] .i-pause { display: none; }
+.motion[aria-pressed="true"] .i-play { display: block; }
+html:not(.js) .ctrl { display: none; }
+
+/* ── Text und Sprachwahl ─────────────────────────────────── */
+.main {
+  grid-area: main; z-index: 3; align-self: center;
+  padding: 16px var(--m) 32px;
+}
+.title {
+  font-size: clamp(2.375rem, 3.7vw, 4rem);
+  font-weight: 580; font-stretch: 112%;
+  letter-spacing: -0.022em; line-height: 1.04;
+}
+.h1-row { display: block; }
+.h1-soft { color: var(--soft); font-weight: 400; }
+@media (min-width: 901px) { .h1-row { white-space: nowrap; } }
+
+.line {
+  margin-top: 22px; max-width: 40ch;
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem); line-height: 1.5; color: var(--muted);
+  text-wrap: pretty;
+}
+
+.choose { margin-top: clamp(28px, 5.5vh, 56px); max-width: 440px; }
+.choose-label { font-size: 1rem; font-weight: 500; color: var(--muted); margin-bottom: 12px; }
+.langs { display: grid; gap: 8px; }
+.lang {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 20px; align-items: center; gap: 12px;
+  height: var(--row); padding: 0 20px;
+  border-radius: var(--r); border: 1px solid var(--line);
+  background: var(--surface);
+  transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.22s var(--ease);
+}
+.lang-name {
+  font-size: clamp(1.1875rem, 1.45vw, 1.375rem);
+  font-weight: 460; font-stretch: 106%; letter-spacing: -0.01em; line-height: 1;
+  transition: transform 0.3s var(--ease);
+}
+/* Browsersprache: kräftiger gesetzt, Text für Screenreader */
+.lang.is-rec .lang-name { font-weight: 640; }
+.lang.is-rec { border-color: var(--line-2); }
+.lang-arrow {
+  width: 18px; height: 18px; justify-self: end;
+  opacity: 0; transform: translateX(-8px);
+  transition: opacity 0.22s var(--ease), transform 0.3s var(--ease);
+}
+.lang:hover, .lang:focus-visible, .lang.is-picked { background: var(--brand); border-color: var(--brand); color: var(--bg); }
+.lang:hover .lang-name, .lang:focus-visible .lang-name, .lang.is-picked .lang-name { transform: translateX(4px); }
+.lang:hover .lang-arrow, .lang:focus-visible .lang-arrow, .lang.is-picked .lang-arrow { opacity: 1; transform: none; }
+.lang:focus-visible { outline-offset: 3px; }
+/* Gewählt: Ladebalken am unteren Rand, die anderen treten zurück */
+.lang-load { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--bg); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.lang.is-picked .lang-load { transform: scaleX(1); transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+.langs li { transition: opacity 0.25s var(--ease); }
+.langs:has(.is-picked) li:not(:has(.is-picked)) { opacity: 0.3; }
+
+.remember {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-top: 16px; min-height: 32px;
+  font-size: 1rem; color: var(--muted); cursor: pointer;
+}
+.remember input {
+  appearance: none; flex: none; width: 18px; height: 18px; margin: 0;
+  border: 1px solid var(--line-2); border-radius: 4px; background: transparent;
+  display: grid; place-content: center; cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.remember:hover input { border-color: var(--text); }
+.remember input::after {
+  content: ''; width: 10px; height: 6px; margin-top: -2px;
+  border: solid var(--bg); border-width: 0 0 2px 2px; transform: rotate(-45deg) scale(0);
+  transition: transform 0.15s var(--ease);
+}
+.remember input:checked { background: var(--brand); border-color: var(--brand); }
+.remember input:checked::after { transform: rotate(-45deg) scale(1); }
+
+/* Beim Wählen tritt die Textspalte zurück, nur die gewählte Zeile bleibt */
+.main > *, .choose > :not(.langs), .scenes { transition: opacity 0.3s var(--ease); }
+.page.is-leaving .main > :not(.choose),
+.page.is-leaving .choose > :not(.langs),
+.page.is-leaving .scenes { opacity: 0; }
+
+/* ── Fuß ──────────────────────────────────────────────────── */
+.foot { grid-area: foot; z-index: 3; padding: 16px var(--m) 20px; }
+.legal { font-size: 1rem; color: var(--faint); display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.legal a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--line-2); transition: color 0.2s, text-decoration-color 0.2s; }
+.legal a:hover { color: var(--text); text-decoration-color: currentColor; }
+
+/* ── Ablauf beim Laden: Bühne, Titel, Sprachen, Kapitel ──── */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes fade { from { opacity: 0; } }
+.js .stage { animation: fade 1.4s var(--ease) both; }
+.js .title .h1-row { animation: rise 0.9s 0.15s var(--ease) both; }
+.js .title .h1-row + .h1-row { animation-delay: 0.23s; }
+.js .line { animation: rise 0.9s 0.32s var(--ease) both; }
+.js .choose-label { animation: fade 0.6s 0.42s var(--ease) both; }
+.js .langs li { animation: rise 0.7s calc(0.46s + var(--i, 0) * 55ms) var(--ease) both; }
+.langs li:nth-child(2) { --i: 1; } .langs li:nth-child(3) { --i: 2; }
+.langs li:nth-child(4) { --i: 3; } .langs li:nth-child(5) { --i: 4; }
+.js .remember { animation: fade 0.6s 0.8s var(--ease) both; }
+.js .scenes { animation: rise 0.9s 0.7s var(--ease) both; }
+.js .foot { animation: fade 0.8s 0.9s var(--ease) both; }
+
+/* ── Seitenwechsel ────────────────────────────────────────── */
+.page.is-leaving .stage { view-transition-name: sv-window; }
+::view-transition-group(sv-window) { animation-duration: 0.7s; animation-timing-function: var(--ease); }
+::view-transition-group(sv-mark) { animation-duration: 0.6s; animation-timing-function: var(--ease); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
+
+/* ── Breite Schirme mit wenig Höhe ───────────────────────── */
+@media (min-width: 901px) and (max-height: 820px) {
+  :root { --row: 50px; --top: 68px; }
+  .title { font-size: clamp(2.125rem, 3.3vw, 3.25rem); }
+  .line { margin-top: 14px; }
+  .choose { margin-top: 24px; }
+  .cap { min-height: 0; }
+}
+@media (min-width: 901px) and (max-height: 700px) {
+  .line { display: none; }
+  .ch-label { display: none; }
+  .ctrl { margin-top: 16px; }
+}
+
+/* ── Schmal: Bühne oben, Text und Sprachen darunter ──────── */
+@media (max-width: 900px) {
+  :root { --top: 64px; --row: 54px; --sh: clamp(320px, 58svh, 560px); }
+  .page {
+    height: auto; min-height: 100svh;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--top) calc(var(--sh) - var(--top)) auto auto;
+    grid-template-areas: "top" "scenes" "main" "foot";
+  }
+  .stage { grid-area: 1 / 1 / 3 / 2; margin: 0; }
+  .stage::before { inset: 0 0 auto 0; width: auto; height: 30%; background: linear-gradient(180deg, rgba(var(--bg-rgb), 0.7), rgba(var(--bg-rgb), 0)); }
+  .stage::after { height: 62%; background: linear-gradient(0deg, var(--bg) 0%, rgba(var(--bg-rgb), 0.6) 45%, rgba(var(--bg-rgb), 0) 100%); }
+  .scenes { grid-area: scenes; padding: 0 var(--m) 4px; }
+  .cap { min-height: 0; max-width: 40ch; }
+  .cap-title { font-size: 1.25rem; }
+  .ctrl { margin-top: 16px; gap: 16px; align-items: center; }
+  .chapters { gap: 8px; }
+  .chapter { padding: 10px 0; gap: 0; }
+  .ch-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .main { align-self: start; padding: 24px var(--m) 28px; max-width: 640px; width: 100%; }
+  .title { font-size: clamp(2rem, 8vw, 2.875rem); line-height: 1.06; }
+  .line { margin-top: 14px; font-size: 1.0625rem; }
+  .choose { margin-top: 28px; max-width: none; }
+  .brand .logo-word { width: 120px; }
+  .brand .logo-mark { width: 32px; }
+  .foot { padding: 12px var(--m) calc(20px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+}
+@media (hover: none) { .lang-arrow { display: none; } .lang { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  @view-transition { navigation: none; }
+}
+@media (forced-colors: active) {
+  .logo-mark, .logo-word { background: CanvasText; }
+  .lang { border-color: CanvasText; }
+  .ch-bar > span, .lang-load { background: Highlight; }
+  .remember input { appearance: auto; }
+  .remember input::after { display: none; }
+}
