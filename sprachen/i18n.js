@@ -1,6 +1,7 @@
 /* ───────────────────────────────────────────────────────────
    STERILVISION · Sprachen (Mockup)
-   Eine Quelle für Launcher und Vorschau. Reihenfolge = Anzeige.
+   Texte der Sprachauswahl. Reihenfolge = Anzeige.
+   Die Seiten jeder Sprache liegen in /de/, /en/, /fr/, /es/, /da/.
    Texte vor dem Livegang von Muttersprachlern prüfen lassen,
    besonders die Fachbegriffe (AEMP = CSSD, stérilisation centrale,
    central de esterilización, sterilcentral).
@@ -29,13 +30,6 @@ window.SV_LANGS = [
       status: 'Forschungsprototyp, kein Medizinprodukt.',
       legal: 'Impressum',
       privacy: 'Datenschutz'
-    },
-    site: {
-      nav: ['Startseite', 'Presse', 'Kontakt'],
-      h1: ['Die AEMP von morgen.', 'Sicher aufbereitet.'],
-      lead: 'Robotik, Kamera und KI unterstützen die Fachkräfte bei der Aufbereitung von Medizinprodukten. <strong>Die Freigabe trifft immer ein Mensch.</strong>',
-      film: 'Film ansehen', talk: 'Gespräch vereinbaren',
-      language: 'Sprache', allLanguages: 'Alle Sprachen'
     }
   },
   {
@@ -59,13 +53,6 @@ window.SV_LANGS = [
       status: 'Research prototype, not a medical device.',
       legal: 'Legal notice',
       privacy: 'Privacy'
-    },
-    site: {
-      nav: ['Home', 'Press', 'Contact'],
-      h1: ['The CSSD of tomorrow.', 'Safely reprocessed.'],
-      lead: 'Robotics, cameras and AI support the staff who reprocess medical devices. <strong>A person always makes the release decision.</strong>',
-      film: 'Watch the film', talk: 'Arrange a call',
-      language: 'Language', allLanguages: 'All languages'
     }
   },
   {
@@ -89,13 +76,6 @@ window.SV_LANGS = [
       status: 'Prototype de recherche, pas un dispositif médical.',
       legal: 'Mentions légales',
       privacy: 'Confidentialité'
-    },
-    site: {
-      nav: ['Accueil', 'Presse', 'Contact'],
-      h1: ['La stérilisation de demain.', 'Des dispositifs sûrs.'],
-      lead: 'Robotique, caméras et IA assistent les équipes qui retraitent les dispositifs médicaux. <strong>La libération reste toujours une décision humaine.</strong>',
-      film: 'Voir le film', talk: 'Prendre rendez-vous',
-      language: 'Langue', allLanguages: 'Toutes les langues'
     }
   },
   {
@@ -119,13 +99,6 @@ window.SV_LANGS = [
       status: 'Prototipo de investigación, no es un producto sanitario.',
       legal: 'Aviso legal',
       privacy: 'Privacidad'
-    },
-    site: {
-      nav: ['Inicio', 'Prensa', 'Contacto'],
-      h1: ['La esterilización del mañana.', 'Instrumental seguro.'],
-      lead: 'Robótica, cámaras e IA apoyan al personal que reprocesa los productos sanitarios. <strong>La liberación la decide siempre una persona.</strong>',
-      film: 'Ver el vídeo', talk: 'Solicitar una reunión',
-      language: 'Idioma', allLanguages: 'Todos los idiomas'
     }
   },
   {
@@ -149,13 +122,6 @@ window.SV_LANGS = [
       status: 'Forskningsprototype, ikke medicinsk udstyr.',
       legal: 'Juridisk information',
       privacy: 'Privatlivspolitik'
-    },
-    site: {
-      nav: ['Forside', 'Presse', 'Kontakt'],
-      h1: ['Fremtidens sterilcentral.', 'Sikkert genbehandlet.'],
-      lead: 'Robotteknik, kameraer og AI støtter personalet, der genbehandler medicinsk udstyr. <strong>Et menneske godkender altid.</strong>',
-      film: 'Se filmen', talk: 'Book en samtale',
-      language: 'Sprog', allLanguages: 'Alle sprog'
     }
   }
 ];

@@ -14,7 +14,7 @@
 
 ## Seiten
 
-- [Sprachwahl](https://sterilvision.de/): Einstieg mit Auswahl der Sprache (Deutsch, English, Français, Español, Dansk). Vollständig ist bisher die deutsche Website
+- [Sprachwahl](https://sterilvision.de/): Einstieg mit Auswahl der Sprache. Die Website gibt es vollständig auf Deutsch (/de/), Englisch (/en/), Französisch (/fr/), Spanisch (/es/) und Dänisch (/da/). Verbindlich für Impressum und Datenschutz ist die deutsche Fassung
 - [Startseite](https://sterilvision.de/de/): Film, Aufnahmen der Prüfzelle, Stimmen aus Westküstenklinikum Heide und Universitätsklinikum Schleswig-Holstein, Team, Fragen und Antworten zum Projekt
 - [Presse](https://sterilvision.de/presse.html): 1. Platz beim Existenzgründungspreis „Gründungswelle“ 2026, Sonderpreis beim Bundeswettbewerb Künstliche Intelligenz 2026, Berichte im NDR Fernsehen (Schleswig-Holstein Magazin, 27. November 2026), auf ndr.de, bei NDR 1 Welle Nord, im Mitteldeutschen Rundfunk (MDR) und bei Boyens Medien, Gebrauchsmuster
 - [Kontakt](https://sterilvision.de/kontakt.html): Kontaktformular für Kliniken, Förderer, Investoren und Presse

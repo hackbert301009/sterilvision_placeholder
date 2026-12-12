@@ -888,3 +888,71 @@ p { text-wrap: pretty; }
 .about-item a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
 .about-item a:hover { text-decoration-color: currentColor; }
 @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* ── Sprachumschalter im Kopf (Popover API, ohne JavaScript) ── */
+.lang-btn {
+  anchor-name: --lang-btn;
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 12px; margin-left: 6px; border-radius: 8px;
+  font-size: 1rem; font-weight: 600; letter-spacing: 0.03em; color: var(--muted);
+  transition: color 0.25s, background 0.25s;
+}
+.lang-btn svg { width: 18px; height: 18px; }
+.lang-btn:hover, .lang-btn:focus-visible, .lang-btn:has(+ .lang-pop:popover-open) { color: var(--strong); background: var(--surface-2); }
+
+.lang-pop {
+  /* Popover liegt in der Top-Layer: dunkle Tokens selbst setzen, wie der Kopf über dem Hero */
+  --bg-2: #0c1622; --line: rgba(150, 190, 240, 0.12); --line-2: rgba(150, 190, 240, 0.22);
+  --text: #eef4fb; --strong: #ffffff; --muted: #98aac1; --faint: #7f92aa; --cyan: #35d6e8;
+  --surface-2: rgba(150, 190, 240, 0.08);
+  color-scheme: dark;
+
+  margin: 0; inset: auto;
+  position: fixed; top: calc(var(--header-h) - 6px); right: var(--gutter);
+  width: min(280px, calc(100vw - 2 * var(--gutter)));
+  padding: 10px; border: 1px solid var(--line-2); border-radius: var(--r-sm);
+  background: var(--bg-2); color: var(--text);
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+
+  opacity: 0; translate: 0 -6px;
+  transition: opacity 0.25s, translate 0.35s var(--ease), overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+}
+.lang-pop:popover-open { opacity: 1; translate: 0 0; }
+@starting-style { .lang-pop:popover-open { opacity: 0; translate: 0 -6px; } }
+
+/* Am Knopf ausrichten, wo Anchor Positioning unterstützt wird */
+@supports (position-area: bottom) {
+  .lang-pop {
+    position-anchor: --lang-btn;
+    top: anchor(bottom); right: anchor(right);
+    margin-top: 8px;
+    position-try-fallbacks: flip-inline;
+  }
+}
+
+.lang-pop-title { padding: 6px 10px 8px; font-size: 1rem; font-weight: 500; color: var(--faint); }
+.lang-pop-list a {
+  display: grid; grid-template-columns: 2.4em 1fr auto; align-items: center; gap: 8px;
+  padding: 10px; border-radius: 8px; font-size: 1rem; color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+.lang-pop-list a:hover, .lang-pop-list a:focus-visible { background: var(--surface-2); color: var(--strong); }
+.lang-pop-list .code { font-size: 1rem; font-weight: 600; letter-spacing: 0.04em; color: var(--faint); }
+.lang-pop-list a[aria-current="true"] .code { color: var(--cyan); }
+.lang-pop-list .tick { width: 16px; height: 16px; color: var(--cyan); visibility: hidden; }
+.lang-pop-list a[aria-current="true"] .tick { visibility: visible; }
+.lang-pop-all {
+  display: block; margin-top: 6px; padding: 10px; border-top: 1px solid var(--line);
+  font-size: 1rem; color: var(--muted);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--line-2);
+}
+.lang-pop-all:hover { color: var(--strong); }
+
+/* Mobil: Navigationslinks blendet styles.css aus, der Umschalter bleibt */
+@media (max-width: 860px) {
+  .lang-btn { margin-left: 0; }
+}
+.mobile-menu .lang-list { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 24px; font-size: 1rem; }
+.mobile-menu .lang-list a { font-size: 1.125rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; line-height: 1.5; color: var(--muted); }
+.mobile-menu .lang-list a[aria-current="true"] { color: var(--strong); font-weight: 600; }
+.translation-note { margin-top: 16px; font-size: 1rem; color: var(--muted); }

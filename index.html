@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SterilVision · Robotik, Bildgebung und KI für die AEMP</title>
-  <meta name="description" content="SterilVision verbessert die AEMP mit Robotik, Bildgebung und KI: eine Prüfzelle, die chirurgische Instrumente nach der Reinigung prüft. Forschungsprototyp, die Freigabe bleibt bei der Fachkraft." />
+  <meta name="description" content="SterilVision verbessert die AEMP mit Robotik, Bildgebung und KI: eine Prüfzelle, die chirurgische Instrumente nach der Reinigung prüft. Website auf Deutsch, English, Français, Español und Dansk." />
   <link rel="canonical" href="https://sterilvision.de/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SterilVision" />
@@ -17,9 +17,12 @@
   <meta name="color-scheme" content="dark" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
-  <!-- Fertig ist bisher nur die deutsche Website. Die anderen Sprachen sind
-       Vorschauseiten (noindex) und bekommen ihr hreflang, sobald sie fertig sind. -->
+  <!-- Jede Sprache hat eigene Seiten, diese Auswahl ist x-default -->
   <link rel="alternate" hreflang="de" href="https://sterilvision.de/de/" />
+  <link rel="alternate" hreflang="en" href="https://sterilvision.de/en/" />
+  <link rel="alternate" hreflang="fr" href="https://sterilvision.de/fr/" />
+  <link rel="alternate" hreflang="es" href="https://sterilvision.de/es/" />
+  <link rel="alternate" hreflang="da" href="https://sterilvision.de/da/" />
   <link rel="alternate" hreflang="x-default" href="https://sterilvision.de/" />
 
   <link rel="preload" href="assets/fonts/Archivo-Variable-web.woff2" as="font" type="font/woff2" crossorigin />
@@ -35,7 +38,7 @@
         // Mit „Zurück“ hierher: nicht wieder weiterleiten, sonst kommt man nie zurück
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
         var back = nav && nav.type === 'back_forward';
-        if (saved && !force && !back && /^(de|en|fr|es|da)$/.test(saved)) location.replace(saved === 'de' ? 'de/' : 'sprachen/vorschau.html?lang=' + saved);
+        if (saved && !force && !back && /^(de|en|fr|es|da)$/.test(saved)) location.replace(saved + '/');
       } catch (e) {}
       document.documentElement.classList.add('js');
     })();
@@ -45,7 +48,7 @@
   <script type="speculationrules">
   {
     "prerender": [{
-      "urls": ["de/", "sprachen/vorschau.html?lang=en", "sprachen/vorschau.html?lang=fr", "sprachen/vorschau.html?lang=es", "sprachen/vorschau.html?lang=da"],
+      "urls": ["de/", "en/", "fr/", "es/", "da/"],
       "eagerness": "moderate"
     }]
   }
@@ -118,22 +121,22 @@
             <svg class="lang-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             <span class="lang-load" aria-hidden="true"></span>
           </a></li>
-          <li><a class="lang" href="sprachen/vorschau.html?lang=en" hreflang="en" lang="en" data-lang="en" data-key="2">
+          <li><a class="lang" href="en/" hreflang="en" lang="en" data-lang="en" data-key="2">
             <span class="lang-name">English</span>
             <svg class="lang-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             <span class="lang-load" aria-hidden="true"></span>
           </a></li>
-          <li><a class="lang" href="sprachen/vorschau.html?lang=fr" hreflang="fr" lang="fr" data-lang="fr" data-key="3">
+          <li><a class="lang" href="fr/" hreflang="fr" lang="fr" data-lang="fr" data-key="3">
             <span class="lang-name">Français</span>
             <svg class="lang-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             <span class="lang-load" aria-hidden="true"></span>
           </a></li>
-          <li><a class="lang" href="sprachen/vorschau.html?lang=es" hreflang="es" lang="es" data-lang="es" data-key="4">
+          <li><a class="lang" href="es/" hreflang="es" lang="es" data-lang="es" data-key="4">
             <span class="lang-name">Español</span>
             <svg class="lang-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             <span class="lang-load" aria-hidden="true"></span>
           </a></li>
-          <li><a class="lang" href="sprachen/vorschau.html?lang=da" hreflang="da" lang="da" data-lang="da" data-key="5">
+          <li><a class="lang" href="da/" hreflang="da" lang="da" data-lang="da" data-key="5">
             <span class="lang-name">Dansk</span>
             <svg class="lang-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             <span class="lang-load" aria-hidden="true"></span>

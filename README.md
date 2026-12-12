@@ -7,7 +7,7 @@ Statisch (HTML, CSS, JS), kein Build-Schritt, gehostet über GitHub Pages.
 
 | Datei / Ordner | Inhalt |
 |---|---|
-| `index.html` | Sprachauswahl als Einstieg (Navy, SterilVision-Hellblau): links Titel und fünf Sprachen als Buttons, rechts eine Bühne mit fünf echten Szenen (Greifen und Prüfen als Film aus der Prüfzelle, KI-Befund, Team, NDR Schleswig-Holstein Magazin) mit Kapiteln und Pause. Deutsch führt zu `de/`, die anderen Sprachen vorerst zur Vorschau `sprachen/vorschau.html?lang=xx`. Wahl merken nur auf Wunsch (`localStorage`, `sv-lang`) |
+| `index.html` | Sprachauswahl als Einstieg (Navy, SterilVision-Hellblau): links Titel und fünf Sprachen als Buttons, rechts eine Bühne mit fünf echten Szenen (Greifen und Prüfen als Film aus der Prüfzelle, KI-Befund, Team, NDR Schleswig-Holstein Magazin) mit Kapiteln und Pause. Jede Sprache führt zu ihrem Ordner (`de/`, `en/`, `fr/`, `es/`, `da/`). Wahl merken nur auf Wunsch (`localStorage`, `sv-lang`) |
 | `de/index.html` | Deutsche Startseite (Live-Design): Hero mit echter Aufnahme vom Sichtprüfplatz der AEMP im Westküstenklinikum Heide (Standbild sofort, Video blendet sich ein), Headline, Filmknopf und Faktenzeile (Stand, Team, Schutzrecht), Finale (BWKI-Karte verlinkt auf `presse.html#bwki`), BWKI-Film, Anlage-Videos als Kacheln, Klinikstimmen (WKK, UKSH), Team, Abschnitt „In den Medien“ (`#medien`, Teaser-Karten mit Datum und Link auf den jeweiligen Bericht), Wegbegleiter |
 | `presse.html` | Presse im dunklen Design, neuester Auftritt zuerst: NDR Fernsehen (Schleswig-Holstein Magazin, Zwei-Klick-Video mit eigenem Standbild), Artikel auf ndr.de, Existenzgründungspreis „Gründungswelle“ 2026, BWKI-Sonderpreis mit Fotos, NDR 1 Welle Nord und ndr.de, Mitteldeutscher Rundfunk (MDR) mit Zwei-Klick-Video, Boyens Medien, Vortrag Juli 2026, Gebrauchsmuster, Kontakt-Aufruf. Filter oben nach Art (Fernsehen, Online, Radio, Zeitung, Auszeichnungen, Projekt), siehe „Neuen Auftritt eintragen“ |
 | `llms.txt` | Kurzfakten für KI-Suchmaschinen. Bei inhaltlichen Änderungen zusammen mit dem Abschnitt „Über das Projekt“ und den strukturierten Daten (JSON-LD in `de/index.html`, `presse.html`) pflegen |
@@ -24,7 +24,10 @@ Statisch (HTML, CSS, JS), kein Build-Schritt, gehostet über GitHub Pages.
 | `assets/fonts/` | Archivo Variable (selbst gehostet, SIL OFL 1.1, Lizenz in `OFL-Archivo.txt`). Eingebunden ist `Archivo-Variable-web.woff2`: Latein, Gewicht 400 bis 700, Breite 100 bis 112 % (47 KB statt 88 KB). Erzeugt aus `Archivo-Variable.woff2` mit `pyftsubset` und `fonttools varLib.instancer wght=400:700 wdth=100:112`. Wer andere Gewichte oder Breiten braucht, muss die Datei neu erzeugen |
 | `assets/img/`, `assets/img/presse/`, `assets/logos/`, `assets/video/` | Bilder (WebP), Pressefotos, Logos für die Leiste (weiß auf transparent, 160 px hoch, auch NDR und NDR 1 Welle Nord), Videos (H.264, faststart, mit eingebranntem SterilVision-Wasserzeichen) |
 | `vendor/` | GSAP 3.15.1 (ScrollTrigger, SplitText), Lenis 1.3.27, three.js 0.187.0 |
-| `sprachen/` | Dateien der Sprachauswahl: `launcher.css`, `launcher.js`, Texte aller Sprachen in `i18n.js`, Medien in `media/`, Vorschau je Sprache (`vorschau.html?lang=xx`, noindex). Frühere Fassung in `mockup/sprachen/archiv-beutel/` |
+| `sprachen/` | Dateien der Sprachauswahl: `launcher.css`, `launcher.js`, Texte in `i18n.js`, Medien in `media/`. Frühere Fassung in `mockup/sprachen/archiv-beutel/` |
+| `en/`, `fr/`, `es/`, `da/` | Übersetzungen aller fünf Seiten (Startseite, Presse, Kontakt, Impressum, Datenschutz). Regeln und Glossar: `docs/relaunch-2026/UEBERSETZUNG.md`. Bei Impressum und Datenschutz gilt die deutsche Fassung |
+| `tools/sprachen.py` | Schreibt canonical, hreflang und Sprachumschalter in alle Seiten aller Sprachen (Zuordnung der Seiten in `PAGES`). Nach jeder neuen oder umbenannten Seite ausführen, `--check` prüft nur |
+| `tools/linkcheck.py` | Prüft alle relativen Verweise und Anker ohne Server |
 | `docs/relaunch-2026/` | Planung, Recherchen, ToDos |
 
 ## Neuen Auftritt eintragen
