@@ -1,483 +1,162 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SterilVision · KI-Sichtprüfung chirurgischer Instrumente für die AEMP</title>
-  <meta name="description" content="Prüfzelle aus Roboter, Kamera und KI für die Sterilgutaufbereitung (AEMP, ZSVA). Prüft chirurgische Instrumente nach der Reinigung auf Blut, Proteinreste und Schäden. Forschungsprototyp aus Schleswig-Holstein." />
-  <meta name="robots" content="index, follow" />
+  <title>SterilVision · Robotik, Bildgebung und KI für die AEMP</title>
+  <meta name="description" content="SterilVision verbessert die AEMP mit Robotik, Bildgebung und KI: eine Prüfzelle, die chirurgische Instrumente nach der Reinigung prüft. Forschungsprototyp, die Freigabe bleibt bei der Fachkraft." />
   <link rel="canonical" href="https://sterilvision.de/" />
-  <meta name="theme-color" content="#08101a" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SterilVision" />
-  <meta property="og:title" content="SterilVision · Der zweite Blick für jedes Instrument" />
-  <meta property="og:description" content="Prüfzelle aus Roboter, Kamera und KI für die Sterilgutaufbereitung. Über die Freigabe entscheidet immer eine Fachkraft." />
+  <meta property="og:title" content="SterilVision · Die AEMP verdient den besten Blick" />
+  <meta property="og:description" content="Robotik, Bildgebung und KI für sicher aufbereitete Medizinprodukte. Die Freigabe bleibt beim Menschen." />
   <meta property="og:image" content="https://sterilvision.de/assets/og.jpg" />
   <meta property="og:url" content="https://sterilvision.de/" />
-  <meta property="og:locale" content="de_DE" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#08101a" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Fertig ist bisher nur die deutsche Website. Die anderen Sprachen sind
+       Vorschauseiten (noindex) und bekommen ihr hreflang, sobald sie fertig sind. -->
+  <link rel="alternate" hreflang="de" href="https://sterilvision.de/de/" />
+  <link rel="alternate" hreflang="x-default" href="https://sterilvision.de/" />
 
   <link rel="preload" href="assets/fonts/Archivo-Variable-web.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" as="image" href="assets/img/hero/hero-aemp-poster.webp" imagesrcset="assets/img/hero/hero-aemp-poster-640.webp 640w, assets/img/hero/hero-aemp-poster.webp 1280w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" as="image" href="assets/video/anlage-loop-poster.webp" imagesrcset="sprachen/media/anlage-loop-poster-640.webp 640w, assets/video/anlage-loop-poster.webp 1280w" imagesizes="(max-width: 900px) 100vw, 60vw" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="sprachen/launcher.css" />
 
-  <script type="application/ld+json">
+  <!-- Gemerkte Sprache: sofort weiter. ?wahl zeigt diese Seite trotzdem -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sv-lang');
+        var force = /[?&]wahl\b/.test(location.search);
+        // Mit „Zurück“ hierher: nicht wieder weiterleiten, sonst kommt man nie zurück
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var back = nav && nav.type === 'back_forward';
+        if (saved && !force && !back && /^(de|en|fr|es|da)$/.test(saved)) location.replace(saved === 'de' ? 'de/' : 'sprachen/vorschau.html?lang=' + saved);
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <!-- Ziel beim Zeigen auf eine Sprache vorab laden (Chromium) -->
+  <script type="speculationrules">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://sterilvision.de/#organisation",
-        "name": "SterilVision",
-        "url": "https://sterilvision.de/",
-        "logo": "https://sterilvision.de/assets/brand/sv-logo.svg",
-        "image": "https://sterilvision.de/assets/og.jpg",
-        "description": "SterilVision entwickelt eine Prüfzelle aus Roboter, Kamera und KI, die chirurgische Instrumente nach der Reinigung in der Sterilgutaufbereitung (AEMP, früher ZSVA) auf Blut, Proteinreste und Schäden prüft. Forschungsprototyp, kein Medizinprodukt.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Hemmingstedt",
-          "postalCode": "25770",
-          "addressRegion": "Schleswig-Holstein",
-          "addressCountry": "DE"
-        },
-        "founder": [
-          {
-            "@type": "Person",
-            "name": "Albert Heruth",
-            "sameAs": "https://www.linkedin.com/in/albert-heruth-37aa74379/"
-          },
-          {
-            "@type": "Person",
-            "name": "Jakob Rudolph"
-          }
-        ],
-        "award": [
-          "1. Platz, Existenzgründungspreis „Gründungswelle“ 2026, FH Westküste",
-          "Sonderpreis „No risk, no fun!“, Bundeswettbewerb Künstliche Intelligenz 2026"
-        ],
-        "knowsAbout": [
-          "Sterilgutaufbereitung",
-          "Aufbereitungseinheit für Medizinprodukte (AEMP)",
-          "Zentrale Sterilgutversorgungsabteilung (ZSVA)",
-          "Sichtprüfung chirurgischer Instrumente",
-          "Bildverarbeitung",
-          "Künstliche Intelligenz",
-          "Robotik"
-        ],
-        "subjectOf": {
-          "@id": "https://sterilvision.de/presse.html"
-        },
-        "sameAs": [
-          "https://www.linkedin.com/in/albert-heruth-37aa74379/",
-          "https://github.com/hackbert301009"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://sterilvision.de/#website",
-        "url": "https://sterilvision.de/",
-        "name": "SterilVision",
-        "inLanguage": "de",
-        "publisher": {
-          "@id": "https://sterilvision.de/#organisation"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://sterilvision.de/#projekt",
-        "inLanguage": "de",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Was ist SterilVision?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "SterilVision ist eine Prüfzelle aus Roboter, Kamera und KI für die Aufbereitungseinheit für Medizinprodukte (AEMP, früher ZSVA). Sie prüft chirurgische Instrumente nach der Reinigung auf Blut, Proteinreste und Schäden."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Wie läuft die Prüfung ab?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Ein Roboterarm greift das Instrument und hält es unter eine Kamera mit Ringlicht. Die KI wertet die Aufnahmen aus und markiert auffällige Stellen im Bild."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Ersetzt SterilVision die Sichtprüfung durch Fachkräfte?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Nein. SterilVision unterstützt die Sichtprüfung in der Sterilgutaufbereitung. Über die Freigabe eines Instruments entscheidet immer eine Fachkraft."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Wie weit ist das Projekt?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "SterilVision ist ein Forschungsprototyp. Die Prüfzelle steht in Hemmingstedt in Schleswig-Holstein, untersucht wurden bisher drei Instrumententypen. SterilVision ist kein Medizinprodukt, trägt keine CE-Kennzeichnung, ist nicht klinisch validiert und wird nicht verkauft."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Wer steht hinter SterilVision?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Albert Heruth und Jakob Rudolph. Das Westküstenklinikum Heide gab Einblick in die Aufbereitung, die Prüfzelle steht bei der EyeSpec FAW Group in Hemmingstedt."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Welche Auszeichnungen und Schutzrechte gibt es?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "1. Platz beim Existenzgründungspreis „Gründungswelle“ 2026 der FH Westküste (3.000 Euro, verliehen am 19. November 2026 in Heide) und Sonderpreis „No risk, no fun!“ beim Bundeswettbewerb Künstliche Intelligenz 2026 (Finale am 13. November 2026 in Tübingen). Eingetragenes Gebrauchsmuster DE 20 2026 001 663, nicht auf Neuheit geprüft."
-            }
-          }
-        ]
-      }
-    ]
+    "prerender": [{
+      "urls": ["de/", "sprachen/vorschau.html?lang=en", "sprachen/vorschau.html?lang=fr", "sprachen/vorschau.html?lang=es", "sprachen/vorschau.html?lang=da"],
+      "eagerness": "moderate"
+    }]
   }
   </script>
-  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body id="top">
-  <div class="grain" aria-hidden="true"></div>
-  <div class="bg-tools" aria-hidden="true">
-    <span class="bg-dots"></span>
-    <span class="bg-tool t1"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="46" height="30" rx="4"/><path d="M1 11h46M1 21h46M13 1v30M25 1v30M37 1v30" stroke-opacity="0.6"/></svg></span>
-    <span class="bg-tool t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5 19 19M8.5 15.5 19 5" stroke-linecap="round"/></svg></span>
-    <span class="bg-tool t3"><svg viewBox="0 0 32 16" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"><circle cx="3.5" cy="4" r="2.5"/><circle cx="3.5" cy="12" r="2.5"/><path d="M5.8 5 14 7.6M5.8 11 14 8.4M14 7.6 31 7.8M14 8.4 31 8.2M8 6.6l1 1.4M10 7.2l1 1"/></svg></span>
-    <span class="bg-tool bg-wm t4 logo-mark"></span>
-    <span class="bg-tool t5"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="46" height="30" rx="4"/><path d="M1 11h46M1 21h46M13 1v30M25 1v30M37 1v30" stroke-opacity="0.6"/></svg></span>
-    <span class="bg-tool t6"><svg viewBox="0 0 32 8" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"><rect x="0.5" y="2.5" width="18" height="3" rx="1.5"/><path d="M18.5 3h2l1-1c4 0 7 0.8 10 2-3 1-6.5 1.6-10 1.6l-1-0.6h-2"/></svg></span>
-    <span class="bg-tool t7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5 19 19M8.5 15.5 19 5" stroke-linecap="round"/></svg></span>
-    <span class="bg-tool t8"><svg viewBox="0 0 32 8" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round"><path d="M1 4c0-.6.5-1 1-1l29 .6M1 4c0 .6.5 1 1 1l29-.6"/><path d="M6 3.2v1.6M8 3.2v1.6M10 3.2v1.6" stroke-opacity=".6"/></svg></span>
-    <span class="bg-tool bg-wm t9 logo-mark"></span>
-    <span class="bg-tool t10"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="46" height="30" rx="4"/><path d="M1 11h46M1 21h46M13 1v30M25 1v30M37 1v30" stroke-opacity="0.6"/></svg></span>
-  </div>
-
-  <header class="site-header" id="site-header">
-    <div class="wrap">
-      <a class="brand" href="#top" aria-label="SterilVision Startseite">
+<body>
+  <div class="page">
+    <header class="top">
+      <span class="brand" role="img" aria-label="SterilVision">
         <span class="logo-mark" aria-hidden="true"></span>
         <span class="logo-word" aria-hidden="true"></span>
-      </a>
-      <nav class="nav" aria-label="Hauptnavigation">
-        <div class="nav-links">
-          <a href="#top" aria-current="page">Startseite</a>
-          <a href="presse.html">Presse</a>
-        </div>
-        <a class="btn btn-primary btn-sm" href="kontakt.html">Kontakt</a>
-        <button class="menu-btn" id="menu-btn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      </span>
+    </header>
+
+    <!-- Bühne: fünf echte Szenen, Ablauf wie auf der Startseite (Greifen, Prüfen, KI-Befund),
+         dann Team und Fernsehen. Ohne JavaScript steht das erste Standbild.
+         Bilder ab Szene 2 lädt das Skript erst kurz vor ihrem Auftritt (data-src). -->
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="scene is-active" data-dur="9000" style="--pos: 34% 50%">
+        <img src="assets/video/anlage-loop-poster.webp" srcset="sprachen/media/anlage-loop-poster-640.webp 640w, assets/video/anlage-loop-poster.webp 1280w" sizes="(max-width: 900px) 100vw, 60vw" width="1280" height="720" alt="" fetchpriority="high" />
+        <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback data-src="assets/video/anlage-loop.mp4" data-src-sm="sprachen/media/anlage-loop-640.mp4"></video>
+      </div>
+      <div class="scene" data-dur="6000" style="--pos: 72% 50%">
+        <img data-src="assets/video/anlage-pruefen-poster.webp" data-srcset="sprachen/media/anlage-pruefen-poster-640.webp 640w, assets/video/anlage-pruefen-poster.webp 1280w" sizes="(max-width: 900px) 100vw, 60vw" width="1280" height="720" alt="" />
+        <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback data-src="assets/video/anlage-pruefen.mp4" data-src-sm="sprachen/media/anlage-pruefen-640.mp4"></video>
+      </div>
+      <div class="scene" data-dur="6500" style="--pos: 70% 50%">
+        <img data-src="sprachen/media/teaser-befund.webp" data-srcset="sprachen/media/teaser-befund-600.webp 600w, sprachen/media/teaser-befund.webp 1200w" sizes="(max-width: 900px) 100vw, 60vw" width="1200" height="900" alt="" />
+      </div>
+      <div class="scene" data-dur="6500" data-credit="Foto: Bundeswettbewerb KI / Ale Zea" style="--pos: 42% 30%">
+        <img data-src="sprachen/media/teaser-team.webp" data-srcset="sprachen/media/teaser-team-600.webp 600w, sprachen/media/teaser-team.webp 1020w" sizes="(max-width: 900px) 100vw, 60vw" width="1020" height="680" alt="" />
+      </div>
+      <div class="scene" data-dur="6500" data-credit="Bild: NDR" style="--pos: 47% 50%">
+        <img data-src="assets/img/presse/ndr-2026-11-27-sendung.webp" data-srcset="assets/img/presse/ndr-2026-11-27-sendung-800.webp 800w, assets/img/presse/ndr-2026-11-27-sendung.webp 1280w" sizes="(max-width: 900px) 100vw, 60vw" width="1280" height="720" alt="" />
+      </div>
+    </div>
+
+    <!-- Was gerade zu sehen ist, und Kapitel zum Springen. Pause nach WCAG 2.2.2 -->
+    <section class="scenes" aria-labelledby="scenes-label">
+      <h2 class="vh" id="scenes-label" data-t="scenesLabel">Szenen</h2>
+      <div class="cap" id="cap">
+        <p class="cap-title" id="cap-title">Der Roboter greift das Instrument aus dem Siebkorb.</p>
+        <p class="cap-sub"><span id="cap-sub">Aufnahme aus unserem Prototyp</span><span class="cap-credit" id="cap-credit" lang="de"></span></p>
+      </div>
+      <div class="ctrl">
+        <ol class="chapters" role="list">
+          <li><button type="button" class="chapter" aria-current="true" data-i="0"><span class="ch-label" data-ghost data-t="chapters.0">Greifen</span><span class="ch-bar" aria-hidden="true"><span></span></span></button></li>
+          <li><button type="button" class="chapter" data-i="1"><span class="ch-label" data-ghost data-t="chapters.1">Prüfen</span><span class="ch-bar" aria-hidden="true"><span></span></span></button></li>
+          <li><button type="button" class="chapter" data-i="2"><span class="ch-label" data-ghost data-t="chapters.2">KI-Befund</span><span class="ch-bar" aria-hidden="true"><span></span></span></button></li>
+          <li><button type="button" class="chapter" data-i="3"><span class="ch-label" data-ghost data-t="chapters.3">Team</span><span class="ch-bar" aria-hidden="true"><span></span></span></button></li>
+          <li><button type="button" class="chapter" data-i="4"><span class="ch-label" data-ghost data-t="chapters.4">Im Fernsehen</span><span class="ch-bar" aria-hidden="true"><span></span></span></button></li>
+        </ol>
+        <button type="button" class="motion" id="motion" aria-pressed="false">
+          <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4v8M10.5 4v8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.8v8.4L12 8z" fill="currentColor"/></svg>
+          <span class="vh" id="motion-label">Animation anhalten</span>
+        </button>
+      </div>
+    </section>
+
+    <main class="main">
+      <h1 class="title" data-ghost><span class="h1-row" data-t="h1.0">Die AEMP verdient</span> <span class="h1-row h1-soft" data-t="h1.1">den besten Blick.</span></h1>
+      <p class="line" data-ghost data-t="line">Robotik, Bildgebung und KI für sicher aufbereitete Medizinprodukte. Die Freigabe bleibt beim Menschen.</p>
+
+      <nav class="choose" aria-labelledby="choose-label">
+        <h2 class="choose-label" id="choose-label" data-ghost data-t="choose">Sprache wählen</h2>
+        <ul class="langs" role="list">
+          <li><a class="lang" href="de/" hreflang="de" lang="de" data-lang="de" data-key="1">
+            <span class="lang-name">Deutsch</span>
+            <svg class="lang-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span class="lang-load" aria-hidden="true"></span>
+          </a></li>
+          <li><a class="lang" href="sprachen/vorschau.html?lang=en" hreflang="en" lang="en" data-lang="en" data-key="2">
+            <span class="lang-name">English</span>
+            <svg class="lang-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span class="lang-load" aria-hidden="true"></span>
+          </a></li>
+          <li><a class="lang" href="sprachen/vorschau.html?lang=fr" hreflang="fr" lang="fr" data-lang="fr" data-key="3">
+            <span class="lang-name">Français</span>
+            <svg class="lang-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span class="lang-load" aria-hidden="true"></span>
+          </a></li>
+          <li><a class="lang" href="sprachen/vorschau.html?lang=es" hreflang="es" lang="es" data-lang="es" data-key="4">
+            <span class="lang-name">Español</span>
+            <svg class="lang-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span class="lang-load" aria-hidden="true"></span>
+          </a></li>
+          <li><a class="lang" href="sprachen/vorschau.html?lang=da" hreflang="da" lang="da" data-lang="da" data-key="5">
+            <span class="lang-name">Dansk</span>
+            <svg class="lang-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span class="lang-load" aria-hidden="true"></span>
+          </a></li>
+        </ul>
+        <label class="remember">
+          <input type="checkbox" id="remember" />
+          <span data-ghost data-t="remember">Auswahl auf diesem Gerät merken</span>
+        </label>
       </nav>
-    </div>
-  </header>
+    </main>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
-    <a href="#top" aria-current="page">Startseite</a>
-    <a href="presse.html">Presse</a>
-    <a href="kontakt.html">Kontakt</a>
-  </nav>
+    <footer class="foot">
+      <p class="legal">
+        <span data-tf="status">Forschungsprototyp, kein Medizinprodukt.</span>
+        <a href="impressum.html" data-tf="legal">Impressum</a>
+        <a href="datenschutz.html" data-tf="privacy">Datenschutz</a>
+        <span lang="en">made by hackbert</span>
+      </p>
+    </footer>
+  </div>
 
-  <main>
-    <!-- ═══ HERO ═══ -->
-    <section class="hero" id="hero">
-      <!-- Sichtprüfplatz der AEMP im Westküstenklinikum Heide, eigene Aufnahme, vom Haus freigegeben -->
-      <div class="hero-media" aria-hidden="true">
-        <img src="assets/img/hero/hero-aemp-poster.webp" srcset="assets/img/hero/hero-aemp-poster-640.webp 640w, assets/img/hero/hero-aemp-poster.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" />
-        <video data-src="assets/video/hero-aemp.mp4" data-src-sm="assets/video/hero-aemp-640.mp4" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
-      </div>
-
-      <div class="wrap">
-        <div class="hero-inner">
-          <h1 data-split><span class="h1-row">Die AEMP von morgen.</span> <span class="h1-row h1-soft">Sicher aufbereitet.</span></h1>
-          <p class="lead" data-hero>Robotik, Kamera und KI unterstützen die Fachkräfte bei der Aufbereitung von Medizinprodukten. <strong>Die Freigabe trifft immer ein Mensch.</strong></p>
-          <div class="hero-actions" data-hero>
-            <a class="btn btn-primary" href="#film">Film ansehen</a>
-            <a class="hero-link" href="kontakt.html#termin">Gespräch vereinbaren</a>
-            <button type="button" class="hero-motion" id="hero-motion" aria-pressed="false" hidden>
-              <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4v8M10.5 4v8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-              <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.8v8.4L12 8z" fill="currentColor"/></svg>
-              <span class="sr-only">Video anhalten</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ NETZWERK ═══ -->
-    <section class="section" id="netzwerk" style="padding: clamp(40px, 5vw, 64px) 0 0">
-      <div class="marquee" data-reveal>
-        <div class="marquee-track">
-          <div class="marquee-group">
-            <a href="https://www.fh-westkueste.de/" target="_blank" rel="noopener"><img decoding="async" src="assets/logos/fh-westkueste.webp" alt="FH Westküste" loading="lazy" /></a>
-            <a href="https://eyespec-faw-group.de/" target="_blank" rel="noopener"><img decoding="async" src="assets/logos/eyespec.webp" alt="EyeSpec FAW Group" loading="lazy" /></a>
-            <a href="https://www.bw-ki.de/" target="_blank" rel="noopener"><img decoding="async" src="assets/logos/bwki.webp" alt="Bundeswettbewerb KI" class="sq" loading="lazy" /></a>
-            <a href="https://www.westkuestenklinikum.de/" target="_blank" rel="noopener"><img decoding="async" src="assets/logos/wkk.webp" alt="Westküstenklinikum Heide" loading="lazy" /></a>
-            <a href="https://www.klinikum-itzehoe.de/" target="_blank" rel="noopener"><img decoding="async" src="assets/logos/itzehoe.webp" alt="Klinikum Itzehoe" loading="lazy" /></a>
-            <a href="https://lifesciencenord.de/" target="_blank" rel="noopener"><img decoding="async" src="assets/logos/life-science-nord.webp" alt="Life Science Nord" class="sq" loading="lazy" /></a>
-            <a href="https://www.boyens-medien.de/" target="_blank" rel="noopener"><img decoding="async" src="assets/logos/boyens.webp" alt="Boyens Medien" loading="lazy" /></a>
-            <a href="https://www.ndr.de/" target="_blank" rel="noopener"><img decoding="async" src="assets/logos/ndr.webp" alt="NDR" class="sq" loading="lazy" /></a>
-            <a href="https://www.ndr.de/wellenord" target="_blank" rel="noopener"><img decoding="async" src="assets/logos/ndr1-welle-nord.webp" alt="NDR 1 Welle Nord" class="sq" loading="lazy" /></a>
-            <a href="https://www.jugend-forscht.de/" target="_blank" rel="noopener"><img decoding="async" src="assets/logos/jugend-forscht.webp" alt="Jugend forscht" class="sq" loading="lazy" /></a>
-          </div>
-          <div class="marquee-group" aria-hidden="true">
-            <a href="https://www.fh-westkueste.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="assets/logos/fh-westkueste.webp" alt="" loading="lazy" /></a>
-            <a href="https://eyespec-faw-group.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="assets/logos/eyespec.webp" alt="" loading="lazy" /></a>
-            <a href="https://www.bw-ki.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="assets/logos/bwki.webp" alt="" class="sq" loading="lazy" /></a>
-            <a href="https://www.westkuestenklinikum.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="assets/logos/wkk.webp" alt="" loading="lazy" /></a>
-            <a href="https://www.klinikum-itzehoe.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="assets/logos/itzehoe.webp" alt="" loading="lazy" /></a>
-            <a href="https://lifesciencenord.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="assets/logos/life-science-nord.webp" alt="" class="sq" loading="lazy" /></a>
-            <a href="https://www.boyens-medien.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="assets/logos/boyens.webp" alt="" loading="lazy" /></a>
-            <a href="https://www.ndr.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="assets/logos/ndr.webp" alt="" class="sq" loading="lazy" /></a>
-            <a href="https://www.ndr.de/wellenord" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="assets/logos/ndr1-welle-nord.webp" alt="" class="sq" loading="lazy" /></a>
-            <a href="https://www.jugend-forscht.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="assets/logos/jugend-forscht.webp" alt="" class="sq" loading="lazy" /></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ FILM ═══ -->
-    <section class="section film" id="film">
-      <div class="wrap">
-        <div class="head">
-          <h2 data-reveal>SterilVision in 30 Sekunden</h2>
-        </div>
-        <div class="player" data-player data-reveal>
-          <video preload="none" playsinline controls>
-            <source src="assets/video/sterilvision-film.mp4" type="video/mp4" />
-          </video>
-          <button class="player-cover" aria-label="Film abspielen">
-            <img decoding="async" src="assets/video/sterilvision-film-poster.webp" alt="" loading="lazy" />
-            <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z"/></svg></span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ ANLAGE ═══ -->
-    <section class="section" id="anlage">
-      <div class="wrap">
-        <div class="head">
-          <h2 data-reveal>Roboter, Kamera und KI in einer Zelle</h2>
-        </div>
-        <div class="cell">
-          <div class="tile tile-video big" data-reveal>
-            <video data-lazy muted loop playsinline preload="none" data-poster="assets/video/anlage-loop-poster.webp" aria-label="Roboter greift eine Schere aus dem Siebkorb">
-              <source data-src="assets/video/anlage-loop.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="tile tile-video side" data-reveal style="--d:.08s">
-            <video data-lazy muted loop playsinline preload="none" data-poster="assets/video/anlage-pruefen-poster.webp" aria-label="Die Schere wird unter dem Kameraring geprüft">
-              <source data-src="assets/video/anlage-pruefen.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="tile tile-video side" data-reveal style="--d:.16s">
-            <video data-lazy muted loop playsinline preload="none" data-poster="assets/video/anlage-zelle-poster.webp" aria-label="Die Prüfzelle in der Totalen">
-              <source data-src="assets/video/anlage-zelle.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ STIMME ═══ -->
-    <section class="section" id="stimme">
-      <div class="wrap voice">
-        <div class="voice-stage" data-reveal>
-          <div class="player" data-player data-voice="wkk">
-            <video preload="none" playsinline controls>
-              <source src="assets/video/kimstaedt.mp4" type="video/mp4" />
-            </video>
-            <button class="player-cover" aria-label="Video von Sebastian Kimstädt abspielen">
-              <img decoding="async" src="assets/video/kimstaedt-poster.webp" alt="" loading="lazy" />
-              <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z"/></svg></span>
-            </button>
-          </div>
-          <div class="player" data-player data-voice="uksh" hidden>
-            <video preload="none" playsinline controls>
-              <source src="assets/video/ivanov.mp4" type="video/mp4" />
-            </video>
-            <button class="player-cover" aria-label="Video von Gennadii Ivanov abspielen">
-              <img decoding="async" src="assets/video/ivanov-poster.webp" alt="" loading="lazy" />
-              <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z"/></svg></span>
-            </button>
-          </div>
-        </div>
-        <div class="voices" role="tablist" aria-label="Videostatements" data-reveal>
-          <button class="voice-tab" role="tab" aria-selected="true" data-voice="wkk">
-            <span class="org-logo"><img decoding="async" src="assets/logos/wkk-farbig.webp" alt="Westküstenklinikum Heide" loading="lazy" /></span>
-            <span class="who"><b>Sebastian Kimstädt</b><span>Unternehmenssprecher · WKK Heide</span></span>
-          </button>
-          <button class="voice-tab" role="tab" aria-selected="false" data-voice="uksh">
-            <span class="org-logo"><img decoding="async" src="assets/logos/uksh-farbig.webp" alt="Universitätsklinikum Schleswig-Holstein" loading="lazy" /></span>
-            <span class="who"><b>Gennadii Ivanov</b><span>Oberarzt · UKSH Kiel</span></span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ TEAM ═══ -->
-    <section class="section" id="team">
-      <div class="wrap">
-        <div class="head">
-          <h2 data-reveal>Eine Idee von der Westküste</h2>
-        </div>
-        <div class="team">
-          <article class="member" data-reveal>
-            <div class="ph"><img decoding="async" src="assets/img/albert.webp" alt="Albert Heruth" loading="lazy" width="640" height="640" /></div>
-            <div class="info"><b>Albert Heruth</b><span>Gründer · KI</span></div>
-          </article>
-          <article class="member" data-reveal style="--d:.08s">
-            <div class="ph"><img decoding="async" src="assets/img/jakob.webp" alt="Jakob Rudolph" loading="lazy" width="640" height="640" /></div>
-            <div class="info"><b>Jakob Rudolph</b><span>Mitgründer · Software</span></div>
-          </article>
-          <article class="member stage" data-reveal style="--d:.16s">
-            <div class="ph"><img decoding="async" src="assets/img/buehne.webp" alt="Albert Heruth präsentiert SterilVision auf der Bühne" loading="lazy" /></div>
-            <div class="info"><b>Auf der Bühne</b><span>Albert Heruth beim Pitch</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ IN DEN MEDIEN ═══ -->
-    <section class="section" id="medien" aria-labelledby="medien-title">
-      <div class="wrap">
-        <div class="head">
-          <h2 id="medien-title" data-reveal>In den Medien</h2>
-        </div>
-        <div class="press-teaser">
-          <article class="pt-card pt-lead" data-reveal>
-            <div class="photo-frame">
-              <picture>
-                <source media="(min-width: 861px)" srcset="assets/img/presse/ndr-2026-11-27-heruth-teaser.webp" width="800" height="743" />
-                <img src="assets/img/presse/ndr-2026-11-27-heruth-800.webp" width="800" height="450" style="object-position: 80% bottom" loading="lazy" decoding="async" alt="Albert Heruth im schwarzen SterilVision-Polo vor der Prüfzelle mit dem orangen Roboterarm." />
-              </picture>
-            </div>
-            <h3><a href="presse.html#ndr-sh-magazin">NDR Fernsehen und ndr.de</a></h3>
-            <p>„17-Jähriger entwickelt KI für mehr Sicherheit im OP“ im Schleswig-Holstein Magazin, dazu ein Artikel auf ndr.de.</p>
-            <p class="pt-meta"><time datetime="2026-11-27">27. November 2026</time> <span class="credit">Foto: NDR, Marian Schäfer</span></p>
-          </article>
-          <div class="pt-list">
-            <article class="pt-card" data-reveal style="--d:.06s">
-              <h3><a href="presse.html#gruendungswelle">Existenzgründungspreis <span class="nw">„Gründungswelle“</span></a></h3>
-              <p>1. Platz bei der StartUp Night 2026 der FH Westküste in Heide</p>
-              <p class="pt-meta"><time datetime="2026-11-19">19. November 2026</time></p>
-            </article>
-            <article class="pt-card" data-reveal style="--d:.12s">
-              <h3><a href="presse.html#bwki">Sonderpreis <span class="nw">„No risk, no fun!“</span></a></h3>
-              <p>Bundeswettbewerb Künstliche Intelligenz, Finale in Tübingen</p>
-              <p class="pt-meta"><time datetime="2026-11-13">13. November 2026</time></p>
-            </article>
-            <article class="pt-card" data-reveal style="--d:.18s">
-              <h3><a href="presse.html#ndr">NDR 1 Welle Nord und ndr.de</a></h3>
-              <p>„Dithmarscher Finalist im KI-Bundeswettbewerb“</p>
-              <p class="pt-meta"><time datetime="2026-11-13">13. November 2026</time></p>
-            </article>
-            <article class="pt-card" data-reveal style="--d:.24s">
-              <h3><a href="presse.html#mdr">Mitteldeutscher Rundfunk (MDR), Sachsenspiegel</a></h3>
-              <p>„KI-Tüftler aus Sachsen stellt medizinische Anwendung vor“</p>
-              <p class="pt-meta"><time datetime="2026-11-12">12. November 2026</time></p>
-            </article>
-            <article class="pt-card" data-reveal style="--d:.30s">
-              <h3><a href="presse.html#boyens">Boyens Medien</a></h3>
-              <p>„So will Albert Heruth mit KI die OP-Sterilisation im Krankenhaus verbessern“</p>
-              <p class="pt-meta"><time datetime="2026-09-05">5. September 2026</time></p>
-            </article>
-          </div>
-        </div>
-        <div class="pt-more" data-reveal>
-          <a class="btn btn-ghost" href="presse.html">Alle Berichte und Fotos</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ ÜBER DAS PROJEKT ═══ -->
-    <section class="section" id="projekt" aria-labelledby="projekt-title">
-      <div class="wrap">
-        <div class="head">
-          <h2 id="projekt-title" data-reveal>Über das Projekt</h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-item" data-reveal>
-            <h3>Was ist SterilVision?</h3>
-            <p>SterilVision ist eine Prüfzelle aus Roboter, Kamera und KI für die Aufbereitungseinheit für Medizinprodukte (AEMP, früher ZSVA). Sie prüft chirurgische Instrumente nach der Reinigung auf Blut, Proteinreste und Schäden.</p>
-          </div>
-          <div class="about-item" data-reveal style="--d:0.04s">
-            <h3>Wie läuft die Prüfung ab?</h3>
-            <p>Ein Roboterarm greift das Instrument und hält es unter eine Kamera mit Ringlicht. Die KI wertet die Aufnahmen aus und markiert auffällige Stellen im Bild.</p>
-          </div>
-          <div class="about-item" data-reveal style="--d:0.00s">
-            <h3>Ersetzt SterilVision die Sichtprüfung durch Fachkräfte?</h3>
-            <p>Nein. SterilVision unterstützt die Sichtprüfung in der Sterilgutaufbereitung. Über die Freigabe eines Instruments entscheidet immer eine Fachkraft.</p>
-          </div>
-          <div class="about-item" data-reveal style="--d:0.04s">
-            <h3>Wie weit ist das Projekt?</h3>
-            <p>SterilVision ist ein Forschungsprototyp. Die Prüfzelle steht in Hemmingstedt in Schleswig-Holstein, untersucht wurden bisher drei Instrumententypen. SterilVision ist kein Medizinprodukt, trägt keine CE-Kennzeichnung, ist nicht klinisch validiert und wird nicht verkauft.</p>
-          </div>
-          <div class="about-item" data-reveal style="--d:0.00s">
-            <h3>Wer steht hinter SterilVision?</h3>
-            <p>Albert Heruth und Jakob Rudolph. Das Westküstenklinikum Heide gab Einblick in die Aufbereitung, die Prüfzelle steht bei der EyeSpec FAW Group in Hemmingstedt.</p>
-          </div>
-          <div class="about-item" data-reveal style="--d:0.04s">
-            <h3>Welche Auszeichnungen und Schutzrechte gibt es?</h3>
-            <p>1. Platz beim Existenzgründungspreis „Gründungswelle“ 2026 der FH Westküste (3.000 Euro, verliehen am 19. November 2026 in Heide) und Sonderpreis „No risk, no fun!“ beim Bundeswettbewerb Künstliche Intelligenz 2026 (Finale am 13. November 2026 in Tübingen). Eingetragenes Gebrauchsmuster DE 20 2026 001 663, nicht auf Neuheit geprüft. <a href="presse.html">Berichte und Fotos auf der Presse-Seite</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a class="brand" href="#top" aria-label="SterilVision">
-            <span class="logo-mark" aria-hidden="true"></span>
-            <span class="logo-word" aria-hidden="true"></span>
-          </a>
-          <p>KI-Sichtprüfung für die Sterilgutversorgung. Aus Hemmingstedt, Schleswig-Holstein.</p>
-          <div class="socials" data-socials></div>
-        </div>
-        <div class="footer-col">
-          <span class="mono">Seiten</span>
-          <a href="#top">Startseite</a>
-          <a href="presse.html">Presse</a>
-          <a href="kontakt.html">Kontakt</a>
-          <a href="impressum.html">Impressum</a>
-          <a href="datenschutz.html">Datenschutz</a>
-        </div>
-        <div class="footer-col">
-          <span class="mono">Auf der Startseite</span>
-          <a href="#medien">In den Medien</a>
-          <a href="#film">Film</a>
-          <a href="#anlage">Anlage</a>
-          <a href="#stimme">Klinik</a>
-          <a href="#team">Team</a>
-          <a href="#projekt">Über das Projekt</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> SterilVision</span>
-        <span>Ohne Cookies. Ohne Tracking.</span>
-        <span class="made" lang="en">made by hackbert</span>
-      </div>
-      <div class="footer-word" aria-hidden="true"><span class="logo-word"></span></div>
-    </div>
-  </footer>
-
-  <script src="assets/js/reveal.js"></script>
-
-  <script src="vendor/gsap.min.js" defer></script>
-  <script src="vendor/ScrollTrigger.min.js" defer></script>
-  <script src="vendor/SplitText.min.js" defer></script>
-  <script src="vendor/lenis.min.js" defer></script>
-  <script src="script.js" defer></script>
-  <script src="assets/js/hero-video.js" defer></script>
+  <script src="sprachen/i18n.js" defer></script>
+  <script src="sprachen/launcher.js" defer></script>
 </body>
 </html>
