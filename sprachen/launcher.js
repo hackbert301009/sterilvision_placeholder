@@ -112,7 +112,7 @@
         const v = get(t, el.dataset.t);
         if (typeof v === 'string') el.textContent = v;
       });
-      document.title = `SterilVision | ${t.choose}`;
+      document.title = `SterilVision · ${t.h1.join(" ")}`;
       caption(false);
     }
     // fester Name, Zustand nur über aria-pressed

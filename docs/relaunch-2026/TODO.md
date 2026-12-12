@@ -6,7 +6,7 @@ Leitlinie: weniger Dekoration, mehr Beleg, eine bewusste typografische Entscheid
 
 ## Sprach-Launcher und Hero mit echten Medien 09.12.2026 (Branch `relaunch/sprach-launcher`)
 
-Stand: Mockup in `mockup/sprachen/` (Launcher, Vorschau, 5 Sprachen), Startseite mit Klinik-Clip statt 3D. Abschlusstest bestanden, nichts online.
+Stand 12.12.2026: online. Sprachauswahl ist die Startseite (`index.html`, Dateien in `sprachen/`), die deutsche Website liegt unter `de/`. Englisch, Französisch, Spanisch und Dänisch führen vorerst zur Vorschau (nur Hero).
 
 Erledigt
 - [x] Launcher hell und schlicht: Überschrift „Die AEMP verdient den besten Blick.“, 5 Sprachen (Deutsch, English, Français, Español, Dansk), Auswahl merken (nur auf Wunsch, localStorage), Tasten 1 bis 5, Zurück-Taste, Übergang in die Vorschau
@@ -17,7 +17,7 @@ Erledigt
 - [x] Frühere Launcher-Versionen gesichert: `mockup/sprachen/archiv-beutel/`, 3D-Prüfzelle in `assets/js/pruefzelle3d.js` (zurzeit nicht eingebunden)
 
 - [x] Launcher neu im SterilVision-Design 12.12.2026: Navy `#08101a`, Hellblau `#8fb4f0`, Buttons mit 8px Radius wie auf der Startseite. Bühne randabfallend mit fünf echten Szenen (Greifen und Prüfen als Film aus der Prüfzelle, KI-Befund, Team mit Sonderpreis, NDR Schleswig-Holstein Magazin), Kapitel zum Springen, Anhalten (WCAG 2.2.2), langsames Heranfahren. Sprachen als Buttons statt Haarlinien-Liste. Entfernt: Sucher-Eckmarken, Live-Punkt, Teaser-Kacheln. Grundlage: Abgleich mit Getinge, SteelcoBelimed, Siemens Healthineers, Hesai, German Bionic (Szenen mit je einer Aussage, Sprachwahl als Textliste ohne Flaggen, Belege mit Datum)
-- [ ] Launcher: Klemme-Clip (`mockup/sprachen/media/klemme-*`) wird nicht mehr genutzt, löschen oder ins Archiv
+- [ ] Launcher: Klemme-Clip (`sprachen/media/klemme-*`) wird nicht mehr genutzt, löschen oder ins Archiv
 
 Offen: Entscheidungen
 - [ ] Hero-Text der Startseite: neu „Die AEMP von morgen. Sicher aufbereitet.“ behalten oder zurück zu „Der zweite Blick für jedes Instrument“
@@ -34,12 +34,15 @@ Offen: Optimieren
 - [ ] Übersetzungen (Französisch, Spanisch, Dänisch) von Muttersprachlern prüfen lassen
 
 Offen: Livegang der Sprachversionen
-- [ ] Echte statische Seiten je Sprache (`/en/`, `/fr/`, `/es/`, `/da/`) statt `vorschau.html?lang=…`, Launcher als `x-default`
-- [ ] Launcher von `noindex` auf `index, follow`, `hreflang` prüfen, `sitemap.xml` ergänzen
-- [ ] Datenschutzerklärung: gespeicherte Sprachwahl (localStorage, nur auf Wunsch) und Klinik-Aufnahme nennen
+- [x] Sprachauswahl als Startseite (`x-default`), deutsche Website nach `de/` verschoben, alle Verweise, Sitemap, `llms.txt` angepasst, Link „Language“ im Fuß der deutschen Seite (12.12.2026)
+- [ ] Echte Seiten je Sprache (`/en/`, `/fr/`, `/es/`, `/da/`) statt `sprachen/vorschau.html?lang=…`, danach hreflang ergänzen
+- [x] Launcher indexierbar, `hreflang` für `de` und `x-default`, `sitemap.xml` mit `/` und `/de/`
+- [x] Datenschutzerklärung: gespeicherte Sprachwahl (Abschnitt 5, `#sprachwahl`)
+- [ ] Datenschutzerklärung: Klinik-Aufnahme nennen, Abschnitt zur Sprachwahl juristisch gegenlesen lassen
+- [ ] Unterseiten (Presse, Kontakt, Impressum, Datenschutz) führen nur zur deutschen Website, Sprachlink dort ergänzen
 - [ ] Mit Klinikum klären, ob der Clip vom Sichtprüfplatz öffentlich genutzt werden darf (laut Film „vom Haus freigegeben“), Bildnachweis festlegen
 - [ ] Nicht mehr genutzte Dateien aufräumen: `assets/js/hero3d.js`, `three.js` in `vendor/` (falls 3D nicht zurückkommt), `mockup/sprachen/archiv-beutel/`
-- [ ] Nach Freigabe in `main` mergen
+- [x] In `main` gemergt (PR #1, 12.12.2026)
 
 ## Rücknahme 15.11.2026: zurück zum Live-Design
 

@@ -35,7 +35,7 @@
   const tick = '<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ul = document.querySelector('.lang-pop-list');
   ul.innerHTML = LANGS.map(l => `
-    <li><a href="vorschau.html?lang=${l.code}" hreflang="${l.code}" lang="${l.code}"${l.code === code ? ' aria-current="true"' : ''}>
+    <li><a href="${l.code === 'de' ? '../de/' : `vorschau.html?lang=${l.code}`}" hreflang="${l.code}" lang="${l.code}"${l.code === code ? ' aria-current="true"' : ''}>
       <span class="code" aria-hidden="true">${l.code.toUpperCase()}</span>
       <span>${l.name}</span>${tick}
     </a></li>`).join('');
