@@ -16,6 +16,9 @@ Erledigt
 - [x] Alle neuen Bilder und Videos ohne EXIF, XMP und GPS
 - [x] Frühere Launcher-Versionen gesichert: `mockup/sprachen/archiv-beutel/`, 3D-Prüfzelle in `assets/js/pruefzelle3d.js` (zurzeit nicht eingebunden)
 
+- [x] Launcher neu im SterilVision-Design 12.12.2026: Navy `#08101a`, Hellblau `#8fb4f0`, Buttons mit 8px Radius wie auf der Startseite. Bühne randabfallend mit fünf echten Szenen (Greifen und Prüfen als Film aus der Prüfzelle, KI-Befund, Team mit Sonderpreis, NDR Schleswig-Holstein Magazin), Kapitel zum Springen, Anhalten (WCAG 2.2.2), langsames Heranfahren. Sprachen als Buttons statt Haarlinien-Liste. Entfernt: Sucher-Eckmarken, Live-Punkt, Teaser-Kacheln. Grundlage: Abgleich mit Getinge, SteelcoBelimed, Siemens Healthineers, Hesai, German Bionic (Szenen mit je einer Aussage, Sprachwahl als Textliste ohne Flaggen, Belege mit Datum)
+- [ ] Launcher: Klemme-Clip (`mockup/sprachen/media/klemme-*`) wird nicht mehr genutzt, löschen oder ins Archiv
+
 Offen: Entscheidungen
 - [ ] Hero-Text der Startseite: neu „Die AEMP von morgen. Sicher aufbereitet.“ behalten oder zurück zu „Der zweite Blick für jedes Instrument“
 - [ ] 3D-Prüfzelle (Roboter, Industriekamera, Multispektral-Ringlicht, HMI) wieder in den Launcher holen oder `assets/js/pruefzelle3d.js` löschen
@@ -52,6 +55,10 @@ Offen: Livegang der Sprachversionen
 - [x] Umsetzung nur über Tokens: helle Werte in `:root`, dunkle Flächen setzen dieselben Tokens neu. Kopf auf der Startseite über dem Hero dunkel, beim Scrollen hell
 - [x] Logo-Leiste: weiße Logos per `filter: brightness(0)` dunkel auf hellem Grund
 - [ ] Nach Freigabe durch den Nutzer in `main` mergen
+
+## Kieler Nachrichten 12.12.2026
+
+- [ ] Neuer Artikel „Teen-Founder: KI beflügelt minderjährige Firmengründer“ (kn-online.de, Lokales Kiel) in `presse.html`, Startseite „In den Medien“, JSON-LD und `llms.txt` aufnehmen. Fehlt noch: Datum, Autor/in, Teaser, ob KN+, Zitate, Bildnachweis (Seite ließ sich nicht automatisch abrufen)
 
 ## NDR-Beiträge und Presse-Struktur 27.11.2026
 

@@ -14,17 +14,18 @@ window.SV_LANGS = [
       rec: 'Browsersprache',
       h1: ['Die AEMP verdient', 'den besten Blick.'],
       line: 'Robotik, Bildgebung und KI für sicher aufbereitete Medizinprodukte. Die Freigabe bleibt beim Menschen.',
-      more: 'So wollen wir die AEMP verbessern. Mehr nach der Sprachwahl.',
-      teasers: ['Unser Team', 'Was die KI sieht'],
-      award: 'Sonderpreis Bundeswettbewerb KI 2026',
-      aiSub: 'Die KI schlägt vor, Fachkräfte entscheiden.',
-      alts: [
-        'Albert Heruth und Jakob Rudolph, das Team hinter SterilVision, auf der Bühne beim Finale des Bundeswettbewerbs Künstliche Intelligenz 2026',
-        'Chirurgisches Instrument auf einer Handfläche, zwei markierte Stellen zeigen Rückstände und einen Kratzer, die das Auge leicht übersieht'
+      chapters: ['Greifen', 'Prüfen', 'KI-Befund', 'Team', 'Im Fernsehen'],
+      scenesLabel: 'Szenen',
+      scenes: [
+        ['Der Roboter greift das Instrument aus dem Siebkorb.', 'Aufnahme aus unserem Prototyp'],
+        ['Unter dem Kameraring wird das Instrument geprüft.', 'Aufnahme aus unserem Prototyp'],
+        ['Die KI markiert, was das Auge leicht übersieht.', 'Die KI schlägt vor, Fachkräfte entscheiden.'],
+        ['Albert Heruth und Jakob Rudolph', 'Sonderpreis Bundeswettbewerb KI 2026'],
+        ['Im NDR Schleswig-Holstein Magazin', '27.11.2026']
       ],
       choose: 'Sprache wählen',
       remember: 'Auswahl auf diesem Gerät merken',
-      motion: { pause: 'Video anhalten' },
+      motion: { pause: 'Video anhalten', scenes: 'Animation anhalten' },
       status: 'Forschungsprototyp, kein Medizinprodukt.',
       legal: 'Impressum',
       privacy: 'Datenschutz'
@@ -43,17 +44,18 @@ window.SV_LANGS = [
       rec: 'Browser language',
       h1: ['The CSSD deserves', 'a sharper eye.'],
       line: 'Robotics, imaging and AI for safely reprocessed medical devices. Release decisions stay with people.',
-      more: 'How we want to improve the CSSD. More once you pick a language.',
-      teasers: ['Our team', 'What the AI sees'],
-      award: 'Special award, German AI competition 2026',
-      aiSub: 'The AI suggests, trained staff decide.',
-      alts: [
-        'Albert Heruth and Jakob Rudolph, the team behind SterilVision, on stage at the final of the German national AI competition 2026',
-        'Surgical instrument on a palm, two marked spots show residue and a scratch that the eye easily misses'
+      chapters: ['Pick', 'Inspect', 'AI finding', 'Team', 'On TV'],
+      scenesLabel: 'Scenes',
+      scenes: [
+        ['The robot picks the instrument from the tray.', 'Footage from our prototype'],
+        ['The instrument is inspected under the camera ring.', 'Footage from our prototype'],
+        ['The AI marks what the eye easily misses.', 'The AI suggests, trained staff decide.'],
+        ['Albert Heruth and Jakob Rudolph', 'Special award, German AI competition 2026'],
+        ['On NDR’s Schleswig-Holstein Magazin', '27 November 2026']
       ],
       choose: 'Choose a language',
       remember: 'Remember my choice on this device',
-      motion: { pause: 'Pause video' },
+      motion: { pause: 'Pause video', scenes: 'Pause animation' },
       status: 'Research prototype, not a medical device.',
       legal: 'Legal notice',
       privacy: 'Privacy'
@@ -72,17 +74,18 @@ window.SV_LANGS = [
       rec: 'Langue du navigateur',
       h1: ['La stérilisation', 'mérite un œil neuf.'],
       line: 'Robotique, imagerie et IA pour des dispositifs médicaux retraités en toute sécurité. La libération reste une décision humaine.',
-      more: 'Comment nous voulons améliorer la stérilisation. La suite après le choix de la langue.',
-      teasers: ['Notre équipe', 'Ce que voit l’IA'],
-      award: 'Prix spécial, concours allemand d’IA 2026',
-      aiSub: 'L’IA propose, les professionnels décident.',
-      alts: [
-        'Albert Heruth et Jakob Rudolph, l’équipe de SterilVision, sur scène à la finale du concours fédéral allemand d’IA 2026',
-        'Instrument chirurgical sur une paume, deux zones marquées montrent des résidus et une rayure que l’œil manque facilement'
+      chapters: ['Saisir', 'Contrôler', 'Analyse IA', 'Équipe', 'À la télé'],
+      scenesLabel: 'Scènes',
+      scenes: [
+        ['Le robot saisit l’instrument dans le panier.', 'Images de notre prototype'],
+        ['L’instrument est contrôlé sous l’anneau de caméra.', 'Images de notre prototype'],
+        ['L’IA signale ce que l’œil manque facilement.', 'L’IA propose, les professionnels décident.'],
+        ['Albert Heruth et Jakob Rudolph', 'Prix spécial, concours allemand d’IA 2026'],
+        ['Dans le Schleswig-Holstein Magazin du NDR', '27 novembre 2026']
       ],
       choose: 'Choisir une langue',
       remember: 'Mémoriser mon choix sur cet appareil',
-      motion: { pause: 'Mettre la vidéo en pause' },
+      motion: { pause: 'Mettre la vidéo en pause', scenes: 'Mettre l’animation en pause' },
       status: 'Prototype de recherche, pas un dispositif médical.',
       legal: 'Mentions légales',
       privacy: 'Confidentialité'
@@ -101,17 +104,18 @@ window.SV_LANGS = [
       rec: 'Idioma del navegador',
       h1: ['La esterilización', 'merece otra mirada.'],
       line: 'Robótica, imagen e IA para productos sanitarios reprocesados con seguridad. La liberación la decide siempre una persona.',
-      more: 'Así queremos mejorar la esterilización. Más tras elegir el idioma.',
-      teasers: ['Nuestro equipo', 'Lo que ve la IA'],
-      award: 'Premio especial, concurso alemán de IA 2026',
-      aiSub: 'La IA propone, el personal decide.',
-      alts: [
-        'Albert Heruth y Jakob Rudolph, el equipo de SterilVision, en el escenario de la final del concurso federal alemán de IA 2026',
-        'Instrumento quirúrgico sobre una palma, dos zonas marcadas muestran restos y un arañazo que el ojo pasa por alto con facilidad'
+      chapters: ['Tomar', 'Inspeccionar', 'Hallazgo IA', 'Equipo', 'En TV'],
+      scenesLabel: 'Escenas',
+      scenes: [
+        ['El robot toma el instrumento de la cesta.', 'Imágenes de nuestro prototipo'],
+        ['El instrumento se inspecciona bajo el anillo de la cámara.', 'Imágenes de nuestro prototipo'],
+        ['La IA marca lo que el ojo pasa por alto.', 'La IA propone, el personal decide.'],
+        ['Albert Heruth y Jakob Rudolph', 'Premio especial, concurso alemán de IA 2026'],
+        ['En el Schleswig-Holstein Magazin de NDR', '27 de noviembre de 2026']
       ],
       choose: 'Elegir idioma',
       remember: 'Recordar mi elección en este dispositivo',
-      motion: { pause: 'Pausar el vídeo' },
+      motion: { pause: 'Pausar el vídeo', scenes: 'Pausar la animación' },
       status: 'Prototipo de investigación, no es un producto sanitario.',
       legal: 'Aviso legal',
       privacy: 'Privacidad'
@@ -130,17 +134,18 @@ window.SV_LANGS = [
       rec: 'Browsersprog',
       h1: ['Et skarpere blik', 'for sterilcentralen.'],
       line: 'Robotteknik, billeddannelse og AI for sikkert genbehandlet medicinsk udstyr. Et menneske godkender altid.',
-      more: 'Sådan vil vi forbedre sterilcentralen. Mere, når du har valgt sprog.',
-      teasers: ['Vores team', 'Det, AI’en ser'],
-      award: 'Særpris, tysk AI-konkurrence 2026',
-      aiSub: 'AI’en foreslår, fagfolk beslutter.',
-      alts: [
-        'Albert Heruth og Jakob Rudolph, holdet bag SterilVision, på scenen ved finalen i den tyske nationale AI-konkurrence 2026',
-        'Kirurgisk instrument i en håndflade, to markerede steder viser rester og en ridse, som øjet let overser'
+      chapters: ['Gribe', 'Kontrollere', 'AI-fund', 'Team', 'I tv'],
+      scenesLabel: 'Scener',
+      scenes: [
+        ['Robotten tager instrumentet fra kurven.', 'Optagelse fra vores prototype'],
+        ['Instrumentet kontrolleres under kameraringen.', 'Optagelse fra vores prototype'],
+        ['AI’en markerer det, øjet let overser.', 'AI’en foreslår, fagfolk beslutter.'],
+        ['Albert Heruth og Jakob Rudolph', 'Særpris, tysk AI-konkurrence 2026'],
+        ['I NDR’s Schleswig-Holstein Magazin', '27. november 2026']
       ],
       choose: 'Vælg sprog',
       remember: 'Husk mit valg på denne enhed',
-      motion: { pause: 'Sæt video på pause' },
+      motion: { pause: 'Sæt video på pause', scenes: 'Sæt animation på pause' },
       status: 'Forskningsprototype, ikke medicinsk udstyr.',
       legal: 'Juridisk information',
       privacy: 'Privatlivspolitik'
