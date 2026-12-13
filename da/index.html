@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- sv:alternates -->
+  <link rel="canonical" href="https://sterilvision.de/da/" />
+  <link rel="alternate" hreflang="de" href="https://sterilvision.de/de/" />
+  <link rel="alternate" hreflang="en" href="https://sterilvision.de/en/" />
+  <link rel="alternate" hreflang="fr" href="https://sterilvision.de/fr/" />
+  <link rel="alternate" hreflang="es" href="https://sterilvision.de/es/" />
+  <link rel="alternate" hreflang="da" href="https://sterilvision.de/da/" />
+  <link rel="alternate" hreflang="x-default" href="https://sterilvision.de/" />
+  <!-- /sv:alternates -->
+  <title>SterilVision · AI-baseret visuel kontrol af kirurgiske instrumenter til sterilcentralen</title>
+  <meta name="description" content="Inspektionscelle med robot, kamera og AI til sterilisation (sterilcentral, tidligere tysk navn “ZSVA”). Kontrollerer kirurgiske instrumenter efter rengøring for blod, proteinrester og skader. Forskningsprototype fra Schleswig-Holstein." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#08101a" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SterilVision" />
+  <meta property="og:title" content="SterilVision · Et ekstra blik på hvert instrument" />
+  <meta property="og:description" content="Inspektionscelle med robot, kamera og AI til sterilisation. Beslutningen om godkendelse træffes altid af en fagperson." />
+  <meta property="og:image" content="https://sterilvision.de/assets/og-da.jpg" />
+  <meta property="og:url" content="https://sterilvision.de/da/" />
+  <meta property="og:locale" content="da_DK" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preload" href="../assets/fonts/Archivo-Variable-web.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="../assets/img/hero/hero-aemp-poster.webp" imagesrcset="../assets/img/hero/hero-aemp-poster-640.webp 640w, ../assets/img/hero/hero-aemp-poster.webp 1280w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="../styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://sterilvision.de/#organisation",
+        "name": "SterilVision",
+        "url": "https://sterilvision.de/",
+        "logo": "https://sterilvision.de/assets/brand/sv-logo.svg",
+        "image": "https://sterilvision.de/assets/og.jpg",
+        "description": "SterilVision udvikler en inspektionscelle med robot, kamera og AI, der kontrollerer kirurgiske instrumenter efter rengøring i sterilcentralen (tidligere tysk navn “ZSVA”) for blod, proteinrester og skader. Forskningsprototype, ikke medicinsk udstyr.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Hemmingstedt",
+          "postalCode": "25770",
+          "addressRegion": "Schleswig-Holstein",
+          "addressCountry": "DE"
+        },
+        "founder": [
+          {
+            "@type": "Person",
+            "name": "Albert Heruth",
+            "sameAs": "https://www.linkedin.com/in/albert-heruth-37aa74379/"
+          },
+          {
+            "@type": "Person",
+            "name": "Jakob Rudolph"
+          }
+        ],
+        "award": [
+          "1. plads, iværksætterprisen “Gründungswelle” 2026, FH Westküste",
+          "Særpris “No risk, no fun!”, den tyske nationale AI-konkurrence (Bundeswettbewerb Künstliche Intelligenz) 2026"
+        ],
+        "knowsAbout": [
+          "Sterilisation",
+          "Sterilcentral",
+          "Sterilcentral (tidligere tysk navn “ZSVA”)",
+          "Visuel kontrol af kirurgiske instrumenter",
+          "Billedbehandling",
+          "Kunstig intelligens",
+          "Robotteknik"
+        ],
+        "subjectOf": {
+          "@id": "https://sterilvision.de/da/presse.html"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/albert-heruth-37aa74379/",
+          "https://github.com/hackbert301009"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://sterilvision.de/#website",
+        "url": "https://sterilvision.de/",
+        "name": "SterilVision",
+        "inLanguage": ["de", "en", "fr", "es", "da"],
+        "publisher": {
+          "@id": "https://sterilvision.de/#organisation"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sterilvision.de/da/#projekt",
+        "url": "https://sterilvision.de/da/",
+        "inLanguage": "da",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Hvad er SterilVision?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SterilVision er en inspektionscelle med robot, kamera og AI til sterilcentralen (tidligere tysk navn “ZSVA”). Den kontrollerer kirurgiske instrumenter efter rengøring for blod, proteinrester og skader."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hvordan foregår kontrollen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En robotarm griber instrumentet og holder det under et kamera med ringlys. AI’en analyserer optagelserne og markerer påfaldende steder i billedet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Erstatter SterilVision fagpersonernes visuelle kontrol?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nej. SterilVision understøtter den visuelle kontrol i sterilisationen. Beslutningen om at godkende et instrument træffes altid af en fagperson."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hvor langt er projektet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SterilVision er en forskningsprototype. Inspektionscellen står i Hemmingstedt i Schleswig-Holstein, og indtil nu er tre instrumenttyper blevet undersøgt. SterilVision er ikke medicinsk udstyr, har ingen CE-mærkning, er ikke klinisk valideret og sælges ikke."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hvem står bag SterilVision?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Albert Heruth og Jakob Rudolph. Westküstenklinikum Heide gav indblik i genbehandlingen, og inspektionscellen står hos EyeSpec FAW Group i Hemmingstedt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hvilke priser og beskyttelsesrettigheder er der?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1. plads ved iværksætterprisen “Gründungswelle” 2026 fra FH Westküste (3.000 euro, uddelt den 19. november 2026 i Heide) og særpris “No risk, no fun!” ved den tyske nationale AI-konkurrence (Bundeswettbewerb Künstliche Intelligenz, BWKI) 2026 (finale den 13. november 2026 i Tübingen). Registreret brugsmodel DE 20 2026 001 663, ikke prøvet for nyhed."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="bg-tools" aria-hidden="true">
+    <span class="bg-dots"></span>
+    <span class="bg-tool t1"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="46" height="30" rx="4"/><path d="M1 11h46M1 21h46M13 1v30M25 1v30M37 1v30" stroke-opacity="0.6"/></svg></span>
+    <span class="bg-tool t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5 19 19M8.5 15.5 19 5" stroke-linecap="round"/></svg></span>
+    <span class="bg-tool t3"><svg viewBox="0 0 32 16" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"><circle cx="3.5" cy="4" r="2.5"/><circle cx="3.5" cy="12" r="2.5"/><path d="M5.8 5 14 7.6M5.8 11 14 8.4M14 7.6 31 7.8M14 8.4 31 8.2M8 6.6l1 1.4M10 7.2l1 1"/></svg></span>
+    <span class="bg-tool bg-wm t4 logo-mark"></span>
+    <span class="bg-tool t5"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="46" height="30" rx="4"/><path d="M1 11h46M1 21h46M13 1v30M25 1v30M37 1v30" stroke-opacity="0.6"/></svg></span>
+    <span class="bg-tool t6"><svg viewBox="0 0 32 8" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"><rect x="0.5" y="2.5" width="18" height="3" rx="1.5"/><path d="M18.5 3h2l1-1c4 0 7 0.8 10 2-3 1-6.5 1.6-10 1.6l-1-0.6h-2"/></svg></span>
+    <span class="bg-tool t7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5 19 19M8.5 15.5 19 5" stroke-linecap="round"/></svg></span>
+    <span class="bg-tool t8"><svg viewBox="0 0 32 8" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round"><path d="M1 4c0-.6.5-1 1-1l29 .6M1 4c0 .6.5 1 1 1l29-.6"/><path d="M6 3.2v1.6M8 3.2v1.6M10 3.2v1.6" stroke-opacity=".6"/></svg></span>
+    <span class="bg-tool bg-wm t9 logo-mark"></span>
+    <span class="bg-tool t10"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="46" height="30" rx="4"/><path d="M1 11h46M1 21h46M13 1v30M25 1v30M37 1v30" stroke-opacity="0.6"/></svg></span>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="SterilVision forside">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-word" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Hovednavigation">
+        <div class="nav-links">
+          <a href="#top" aria-current="page">Forside</a>
+          <a href="presse.html">Presse</a>
+        </div>
+        <!-- sv:lang -->
+        <button class="lang-btn" type="button" popovertarget="lang-pop" aria-label="Sprog: Dansk"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.75 10h14.5M10 2.75c2 2 3 4.4 3 7.25s-1 5.25-3 7.25M10 2.75c-2 2-3 4.4-3 7.25s1 5.25 3 7.25" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="lang-btn-code" aria-hidden="true">DA</span></button>
+        <div class="lang-pop" id="lang-pop" popover>
+          <p class="lang-pop-title" id="lang-pop-title">Sprog</p>
+          <ul class="lang-pop-list" role="list" aria-labelledby="lang-pop-title">
+            <li><a href="../de/" hreflang="de" lang="de"><span class="code" aria-hidden="true">DE</span><span>Deutsch</span><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="../en/" hreflang="en" lang="en"><span class="code" aria-hidden="true">EN</span><span>English</span><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr"><span class="code" aria-hidden="true">FR</span><span>Français</span><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="../es/" hreflang="es" lang="es"><span class="code" aria-hidden="true">ES</span><span>Español</span><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="./" hreflang="da" lang="da" aria-current="true"><span class="code" aria-hidden="true">DA</span><span>Dansk</span><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+          <a class="lang-pop-all" href="../?wahl">Alle sprog</a>
+        </div>
+        <!-- /sv:lang -->
+        <a class="btn btn-primary btn-sm" href="kontakt.html">Kontakt</a>
+        <button class="menu-btn" id="menu-btn" aria-label="Åbn menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobilnavigation">
+    <a href="#top" aria-current="page">Forside</a>
+    <a href="presse.html">Presse</a>
+    <a href="kontakt.html">Kontakt</a>
+    <!-- sv:lang-mobile -->
+    <div class="lang-list" role="group" aria-label="Sprog"><a href="../de/" hreflang="de" lang="de">Deutsch</a> <a href="../en/" hreflang="en" lang="en">English</a> <a href="../fr/" hreflang="fr" lang="fr">Français</a> <a href="../es/" hreflang="es" lang="es">Español</a> <a href="./" hreflang="da" lang="da" aria-current="true">Dansk</a></div>
+    <!-- /sv:lang-mobile -->
+  </nav>
+
+  <main>
+    <!-- ═══ HERO ═══ -->
+    <section class="hero" id="hero">
+      <!-- Sichtprüfplatz der AEMP im Westküstenklinikum Heide, eigene Aufnahme, vom Haus freigegeben -->
+      <div class="hero-media" aria-hidden="true">
+        <img src="../assets/img/hero/hero-aemp-poster.webp" srcset="../assets/img/hero/hero-aemp-poster-640.webp 640w, ../assets/img/hero/hero-aemp-poster.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" />
+        <video data-src="../assets/video/hero-aemp.mp4" data-src-sm="../assets/video/hero-aemp-640.mp4" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+      </div>
+
+      <div class="wrap">
+        <div class="hero-inner">
+          <h1 data-split><span class="h1-row">Fremtidens sterilcentral.</span> <span class="h1-row h1-soft">Sikkert genbehandlet.</span></h1>
+          <p class="lead" data-hero>Robotteknik, kameraer og AI støtter personalet, der genbehandler medicinsk udstyr. <strong>Et menneske godkender altid.</strong></p>
+          <div class="hero-actions" data-hero>
+            <a class="btn btn-primary" href="#film">Se filmen</a>
+            <a class="hero-link" href="kontakt.html#termin">Book en samtale</a>
+            <button type="button" class="hero-motion" id="hero-motion" aria-pressed="false" hidden>
+              <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4v8M10.5 4v8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.8v8.4L12 8z" fill="currentColor"/></svg>
+              <span class="sr-only">Sæt video på pause</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ NETZWERK ═══ -->
+    <section class="section" id="netzwerk" style="padding: clamp(40px, 5vw, 64px) 0 0">
+      <div class="marquee" data-reveal>
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <a href="https://www.fh-westkueste.de/" target="_blank" rel="noopener"><img decoding="async" src="../assets/logos/fh-westkueste.webp" alt="FH Westküste" loading="lazy" /></a>
+            <a href="https://eyespec-faw-group.de/" target="_blank" rel="noopener"><img decoding="async" src="../assets/logos/eyespec.webp" alt="EyeSpec FAW Group" loading="lazy" /></a>
+            <a href="https://www.bw-ki.de/" target="_blank" rel="noopener"><img decoding="async" src="../assets/logos/bwki.webp" alt="Bundeswettbewerb KI" class="sq" loading="lazy" /></a>
+            <a href="https://www.westkuestenklinikum.de/" target="_blank" rel="noopener"><img decoding="async" src="../assets/logos/wkk.webp" alt="Westküstenklinikum Heide" loading="lazy" /></a>
+            <a href="https://www.klinikum-itzehoe.de/" target="_blank" rel="noopener"><img decoding="async" src="../assets/logos/itzehoe.webp" alt="Klinikum Itzehoe" loading="lazy" /></a>
+            <a href="https://lifesciencenord.de/" target="_blank" rel="noopener"><img decoding="async" src="../assets/logos/life-science-nord.webp" alt="Life Science Nord" class="sq" loading="lazy" /></a>
+            <a href="https://www.boyens-medien.de/" target="_blank" rel="noopener"><img decoding="async" src="../assets/logos/boyens.webp" alt="Boyens Medien" loading="lazy" /></a>
+            <a href="https://www.ndr.de/" target="_blank" rel="noopener"><img decoding="async" src="../assets/logos/ndr.webp" alt="NDR" class="sq" loading="lazy" /></a>
+            <a href="https://www.ndr.de/wellenord" target="_blank" rel="noopener"><img decoding="async" src="../assets/logos/ndr1-welle-nord.webp" alt="NDR 1 Welle Nord" class="sq" loading="lazy" /></a>
+            <a href="https://www.jugend-forscht.de/" target="_blank" rel="noopener"><img decoding="async" src="../assets/logos/jugend-forscht.webp" alt="Jugend forscht" class="sq" loading="lazy" /></a>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <a href="https://www.fh-westkueste.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="../assets/logos/fh-westkueste.webp" alt="" loading="lazy" /></a>
+            <a href="https://eyespec-faw-group.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="../assets/logos/eyespec.webp" alt="" loading="lazy" /></a>
+            <a href="https://www.bw-ki.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="../assets/logos/bwki.webp" alt="" class="sq" loading="lazy" /></a>
+            <a href="https://www.westkuestenklinikum.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="../assets/logos/wkk.webp" alt="" loading="lazy" /></a>
+            <a href="https://www.klinikum-itzehoe.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="../assets/logos/itzehoe.webp" alt="" loading="lazy" /></a>
+            <a href="https://lifesciencenord.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="../assets/logos/life-science-nord.webp" alt="" class="sq" loading="lazy" /></a>
+            <a href="https://www.boyens-medien.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="../assets/logos/boyens.webp" alt="" loading="lazy" /></a>
+            <a href="https://www.ndr.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="../assets/logos/ndr.webp" alt="" class="sq" loading="lazy" /></a>
+            <a href="https://www.ndr.de/wellenord" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="../assets/logos/ndr1-welle-nord.webp" alt="" class="sq" loading="lazy" /></a>
+            <a href="https://www.jugend-forscht.de/" target="_blank" rel="noopener" tabindex="-1"><img decoding="async" src="../assets/logos/jugend-forscht.webp" alt="" class="sq" loading="lazy" /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FILM ═══ -->
+    <section class="section film" id="film">
+      <div class="wrap">
+        <div class="head">
+          <h2 data-reveal>SterilVision på 30 sekunder (på tysk)</h2>
+        </div>
+        <div class="player" data-player data-reveal>
+          <video preload="none" playsinline controls>
+            <source src="../assets/video/sterilvision-film.mp4" type="video/mp4" />
+          </video>
+          <button class="player-cover" aria-label="Afspil filmen (på tysk)">
+            <img decoding="async" src="../assets/video/sterilvision-film-poster.webp" alt="" loading="lazy" />
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ANLAGE ═══ -->
+    <section class="section" id="anlage">
+      <div class="wrap">
+        <div class="head">
+          <h2 data-reveal>Robot, kamera og AI i én celle</h2>
+        </div>
+        <div class="cell">
+          <div class="tile tile-video big" data-reveal>
+            <video data-lazy muted loop playsinline preload="none" data-poster="../assets/video/anlage-loop-poster.webp" aria-label="Robotten tager en saks fra instrumentkurven">
+              <source data-src="../assets/video/anlage-loop.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="tile tile-video side" data-reveal style="--d:.08s">
+            <video data-lazy muted loop playsinline preload="none" data-poster="../assets/video/anlage-pruefen-poster.webp" aria-label="Saksen kontrolleres under kameraringen">
+              <source data-src="../assets/video/anlage-pruefen.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="tile tile-video side" data-reveal style="--d:.16s">
+            <video data-lazy muted loop playsinline preload="none" data-poster="../assets/video/anlage-zelle-poster.webp" aria-label="Inspektionscellen i totalbillede">
+              <source data-src="../assets/video/anlage-zelle.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ STIMME ═══ -->
+    <section class="section" id="stimme">
+      <div class="wrap voice">
+        <div class="voice-stage" data-reveal>
+          <div class="player" data-player data-voice="wkk">
+            <video preload="none" playsinline controls>
+              <source src="../assets/video/kimstaedt.mp4" type="video/mp4" />
+            </video>
+            <button class="player-cover" aria-label="Afspil video med Sebastian Kimstädt (på tysk)">
+              <img decoding="async" src="../assets/video/kimstaedt-poster.webp" alt="" loading="lazy" />
+              <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z"/></svg></span>
+            </button>
+          </div>
+          <div class="player" data-player data-voice="uksh" hidden>
+            <video preload="none" playsinline controls>
+              <source src="../assets/video/ivanov.mp4" type="video/mp4" />
+            </video>
+            <button class="player-cover" aria-label="Afspil video med Gennadii Ivanov (på tysk)">
+              <img decoding="async" src="../assets/video/ivanov-poster.webp" alt="" loading="lazy" />
+              <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z"/></svg></span>
+            </button>
+          </div>
+        </div>
+        <div class="voices" role="tablist" aria-label="Videoudtalelser (på tysk)" data-reveal>
+          <button class="voice-tab" role="tab" aria-selected="true" data-voice="wkk">
+            <span class="org-logo"><img decoding="async" src="../assets/logos/wkk-farbig.webp" alt="Westküstenklinikum Heide" loading="lazy" /></span>
+            <span class="who"><b>Sebastian Kimstädt</b><span>Talsperson · WKK Heide · på tysk</span></span>
+          </button>
+          <button class="voice-tab" role="tab" aria-selected="false" data-voice="uksh">
+            <span class="org-logo"><img decoding="async" src="../assets/logos/uksh-farbig.webp" alt="Universitätsklinikum Schleswig-Holstein" loading="lazy" /></span>
+            <span class="who"><b>Gennadii Ivanov</b><span>Overlæge · UKSH Kiel · på tysk</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TEAM ═══ -->
+    <section class="section" id="team">
+      <div class="wrap">
+        <div class="head">
+          <h2 data-reveal>En idé fra vestkysten</h2>
+        </div>
+        <div class="team">
+          <article class="member" data-reveal>
+            <div class="ph"><img decoding="async" src="../assets/img/albert.webp" alt="Albert Heruth" loading="lazy" width="640" height="640" /></div>
+            <div class="info"><b>Albert Heruth</b><span>Grundlægger · AI</span></div>
+          </article>
+          <article class="member" data-reveal style="--d:.08s">
+            <div class="ph"><img decoding="async" src="../assets/img/jakob.webp" alt="Jakob Rudolph" loading="lazy" width="640" height="640" /></div>
+            <div class="info"><b>Jakob Rudolph</b><span>Medgrundlægger · Software</span></div>
+          </article>
+          <article class="member stage" data-reveal style="--d:.16s">
+            <div class="ph"><img decoding="async" src="../assets/img/buehne.webp" alt="Albert Heruth præsenterer SterilVision på scenen" loading="lazy" /></div>
+            <div class="info"><b>På scenen</b><span>Albert Heruth under pitchen</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ IN DEN MEDIEN ═══ -->
+    <section class="section" id="medien" aria-labelledby="medien-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="medien-title" data-reveal>I medierne</h2>
+        </div>
+        <div class="press-teaser">
+          <article class="pt-card pt-lead" data-reveal>
+            <div class="photo-frame">
+              <picture>
+                <source media="(min-width: 861px)" srcset="../assets/img/presse/ndr-2026-11-27-heruth-teaser.webp" width="800" height="743" />
+                <img src="../assets/img/presse/ndr-2026-11-27-heruth-800.webp" width="800" height="450" style="object-position: 80% bottom" loading="lazy" decoding="async" alt="Albert Heruth i sort SterilVision-polo foran inspektionscellen med den orange robotarm." />
+              </picture>
+            </div>
+            <h3><a href="presse.html#ndr-sh-magazin">NDR Fernsehen og ndr.de</a></h3>
+            <p><span lang="de">“17-Jähriger entwickelt KI für mehr Sicherheit im OP”</span> (17-årig udvikler AI for mere sikkerhed på operationsstuen) i Schleswig-Holstein Magazin, samt en artikel på ndr.de. På tysk.</p>
+            <p class="pt-meta"><time datetime="2026-11-27">27. november 2026</time> <span class="credit">Foto: NDR, Marian Schäfer</span></p>
+          </article>
+          <div class="pt-list">
+            <article class="pt-card" data-reveal style="--d:.06s">
+              <h3><a href="presse.html#gruendungswelle">Iværksætterprisen <span class="nw">“Gründungswelle”</span></a></h3>
+              <p>1. plads ved StartUp Night 2026 på FH Westküste i Heide</p>
+              <p class="pt-meta"><time datetime="2026-11-19">19. november 2026</time></p>
+            </article>
+            <article class="pt-card" data-reveal style="--d:.12s">
+              <h3><a href="presse.html#bwki">Særpris <span class="nw">“No risk, no fun!”</span></a></h3>
+              <p>Den tyske nationale AI-konkurrence (Bundeswettbewerb Künstliche Intelligenz), finale i Tübingen</p>
+              <p class="pt-meta"><time datetime="2026-11-13">13. november 2026</time></p>
+            </article>
+            <article class="pt-card" data-reveal style="--d:.18s">
+              <h3><a href="presse.html#ndr">NDR 1 Welle Nord og ndr.de</a></h3>
+              <p><span lang="de">“Dithmarscher Finalist im KI-Bundeswettbewerb”</span> (Finalist fra Dithmarschen i den tyske nationale AI-konkurrence), på tysk</p>
+              <p class="pt-meta"><time datetime="2026-11-13">13. november 2026</time></p>
+            </article>
+            <article class="pt-card" data-reveal style="--d:.24s">
+              <h3><a href="presse.html#mdr">Mitteldeutscher Rundfunk (MDR), Sachsenspiegel</a></h3>
+              <p><span lang="de">“KI-Tüftler aus Sachsen stellt medizinische Anwendung vor”</span> (AI-opfinder fra Sachsen præsenterer medicinsk anvendelse), på tysk</p>
+              <p class="pt-meta"><time datetime="2026-11-12">12. november 2026</time></p>
+            </article>
+            <article class="pt-card" data-reveal style="--d:.30s">
+              <h3><a href="presse.html#boyens">Boyens Medien</a></h3>
+              <p><span lang="de">“So will Albert Heruth mit KI die OP-Sterilisation im Krankenhaus verbessern”</span> (Sådan vil Albert Heruth forbedre steriliseringen af operationsinstrumenter på hospitalet med AI), på tysk</p>
+              <p class="pt-meta"><time datetime="2026-09-05">5. september 2026</time></p>
+            </article>
+          </div>
+        </div>
+        <div class="pt-more" data-reveal>
+          <a class="btn btn-ghost" href="presse.html">Alle artikler og fotos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ÜBER DAS PROJEKT ═══ -->
+    <section class="section" id="projekt" aria-labelledby="projekt-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="projekt-title" data-reveal>Om projektet</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-item" data-reveal>
+            <h3>Hvad er SterilVision?</h3>
+            <p>SterilVision er en inspektionscelle med robot, kamera og AI til sterilcentralen (tidligere tysk navn “ZSVA”). Den kontrollerer kirurgiske instrumenter efter rengøring for blod, proteinrester og skader.</p>
+          </div>
+          <div class="about-item" data-reveal style="--d:0.04s">
+            <h3>Hvordan foregår kontrollen?</h3>
+            <p>En robotarm griber instrumentet og holder det under et kamera med ringlys. AI’en analyserer optagelserne og markerer påfaldende steder i billedet.</p>
+          </div>
+          <div class="about-item" data-reveal style="--d:0.00s">
+            <h3>Erstatter SterilVision fagpersonernes visuelle kontrol?</h3>
+            <p>Nej. SterilVision understøtter den visuelle kontrol i sterilisationen. Beslutningen om at godkende et instrument træffes altid af en fagperson.</p>
+          </div>
+          <div class="about-item" data-reveal style="--d:0.04s">
+            <h3>Hvor langt er projektet?</h3>
+            <p>SterilVision er en forskningsprototype. Inspektionscellen står i Hemmingstedt i Schleswig-Holstein, og indtil nu er tre instrumenttyper blevet undersøgt. SterilVision er ikke medicinsk udstyr, har ingen CE-mærkning, er ikke klinisk valideret og sælges ikke.</p>
+          </div>
+          <div class="about-item" data-reveal style="--d:0.00s">
+            <h3>Hvem står bag SterilVision?</h3>
+            <p>Albert Heruth og Jakob Rudolph. Westküstenklinikum Heide gav indblik i genbehandlingen, og inspektionscellen står hos EyeSpec FAW Group i Hemmingstedt.</p>
+          </div>
+          <div class="about-item" data-reveal style="--d:0.04s">
+            <h3>Hvilke priser og beskyttelsesrettigheder er der?</h3>
+            <p>1. plads ved iværksætterprisen “Gründungswelle” 2026 fra FH Westküste (3.000 euro, uddelt den 19. november 2026 i Heide) og særpris “No risk, no fun!” ved den tyske nationale AI-konkurrence (Bundeswettbewerb Künstliche Intelligenz, BWKI) 2026 (finale den 13. november 2026 i Tübingen). Registreret brugsmodel DE 20 2026 001 663, ikke prøvet for nyhed. <a href="presse.html">Artikler og fotos på pressesiden</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="SterilVision">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <span class="logo-word" aria-hidden="true"></span>
+          </a>
+          <p>AI-baseret visuel kontrol til sterilisation. Fra Hemmingstedt, Schleswig-Holstein.</p>
+          <div class="socials" data-socials></div>
+        </div>
+        <div class="footer-col">
+          <span class="mono">Sider</span>
+          <a href="#top">Forside</a>
+          <a href="presse.html">Presse</a>
+          <a href="kontakt.html">Kontakt</a>
+          <a href="juridisk-information.html">Juridisk information</a>
+          <a href="privatlivspolitik.html">Privatlivspolitik</a>
+          <a href="../?wahl">Sprog</a>
+        </div>
+        <div class="footer-col">
+          <span class="mono">På forsiden</span>
+          <a href="#medien">I medierne</a>
+          <a href="#film">Film</a>
+          <a href="#anlage">Inspektionscellen</a>
+          <a href="#stimme">Klinik</a>
+          <a href="#team">Team</a>
+          <a href="#projekt">Om projektet</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> SterilVision</span>
+        <span>Ingen cookies. Ingen sporing.</span>
+        <span class="made" lang="en">made by hackbert</span>
+      </div>
+      <div class="footer-word" aria-hidden="true"><span class="logo-word"></span></div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/reveal.js"></script>
+
+  <script src="../vendor/gsap.min.js" defer></script>
+  <script src="../vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../vendor/SplitText.min.js" defer></script>
+  <script src="../vendor/lenis.min.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../assets/js/hero-video.js" defer></script>
+</body>
+</html>

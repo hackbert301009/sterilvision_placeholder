@@ -6,8 +6,18 @@
 /* ============================================================
    KONTAKT / SOCIAL LINKS · HIER ANPASSEN
    ============================================================ */
+/* ── Texte der Oberfläche je Seitensprache (<html lang>) ── */
+const UI = {
+  de: { menuOpen: 'Menü öffnen', menuClose: 'Menü schließen', video: 'Video', embed: 'Eingebetteter Inhalt', entry: 'Eintrag', entries: 'Einträge', sending: 'Wird gesendet …', sent: 'Gesendet. Danke, wir melden uns.', failed: 'Senden fehlgeschlagen. Bitte per E-Mail versuchen.', email: 'E-Mail' },
+  en: { menuOpen: 'Open menu', menuClose: 'Close menu', video: 'Video', embed: 'Embedded content', entry: 'item', entries: 'items', sending: 'Sending …', sent: 'Sent. Thank you, we will get back to you.', failed: 'Sending failed. Please try by email.', email: 'Email' },
+  fr: { menuOpen: 'Ouvrir le menu', menuClose: 'Fermer le menu', video: 'Vidéo', embed: 'Contenu intégré', entry: 'élément', entries: 'éléments', sending: 'Envoi en cours …', sent: 'Envoyé. Merci, nous vous répondrons.', failed: 'L’envoi a échoué. Merci d’essayer par e-mail.', email: 'E-mail' },
+  es: { menuOpen: 'Abrir menú', menuClose: 'Cerrar menú', video: 'Vídeo', embed: 'Contenido integrado', entry: 'entrada', entries: 'entradas', sending: 'Enviando …', sent: 'Enviado. Gracias, nos pondremos en contacto.', failed: 'No se pudo enviar. Por favor, inténtelo por correo electrónico.', email: 'Correo electrónico' },
+  da: { menuOpen: 'Åbn menu', menuClose: 'Luk menu', video: 'Video', embed: 'Indlejret indhold', entry: 'indlæg', entries: 'indlæg', sending: 'Sender …', sent: 'Sendt. Tak, vi vender tilbage.', failed: 'Afsendelsen mislykkedes. Prøv venligst via e-mail.', email: 'E-mail' },
+};
+const T = UI[(document.documentElement.lang || 'de').slice(0, 2)] || UI.de;
+
 const SOCIALS = [
-  { label: 'E-Mail',   url: 'mailto:albert.heruth@sterilvision.de', icon: 'mail' },
+  { label: T.email,    url: 'mailto:albert.heruth@sterilvision.de', icon: 'mail' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/albert-heruth-37aa74379/', icon: 'linkedin' },
   { label: 'GitHub',   url: 'https://github.com/hackbert301009', icon: 'github' },
 ];
@@ -31,6 +41,14 @@ $$('[data-socials]').forEach((wrap) => {
   }).join('');
 });
 $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+/* ── Sprachwechsel im Kopf: gemerkte Sprache mitnehmen ──
+   Nur wenn jemand auf der Sprachauswahl „merken“ gewählt hat (localStorage sv-lang). */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.lang-pop-list a[hreflang], .lang-list a[hreflang]');
+  if (!a) return;
+  try { if (localStorage.getItem('sv-lang')) localStorage.setItem('sv-lang', a.hreflang); } catch (err) { /* gesperrt: nichts tun */ }
+});
 
 /* ── Smooth Scroll (Lenis) ──────────────────────────────── */
 let lenis = null;
@@ -89,7 +107,7 @@ function closeMenu() {
   document.body.classList.remove('menu-open');
   if (menuBtn) {
     menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.setAttribute('aria-label', 'Menü öffnen');
+    menuBtn.setAttribute('aria-label', T.menuOpen);
   }
   lenis && lenis.start();
   return was;
@@ -98,7 +116,7 @@ if (menuBtn) {
   menuBtn.addEventListener('click', () => {
     const open = document.body.classList.toggle('menu-open');
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    menuBtn.setAttribute('aria-label', open ? T.menuClose : T.menuOpen);
     if (lenis) open ? lenis.stop() : lenis.start();
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && closeMenu()) menuBtn.focus(); });
@@ -152,7 +170,7 @@ $$('[data-ext-video], [data-ext-embed]').forEach((box) => {
   btn.addEventListener('click', () => {
     const f = document.createElement('iframe');
     f.src = box.dataset.src;
-    f.title = box.dataset.title || (isVideo ? 'Video' : 'Eingebetteter Inhalt');
+    f.title = box.dataset.title || (isVideo ? T.video : T.embed);
     if (isVideo) {
       f.allow = 'autoplay; fullscreen';
       f.allowFullscreen = true;
@@ -188,7 +206,7 @@ $$('[data-ext-video], [data-ext-embed]').forEach((box) => {
       if (show) n++;
     });
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
-    if (status) status.textContent = `${n} ${n === 1 ? 'Eintrag' : 'Einträge'}`;
+    if (status) status.textContent = `${n} ${n === 1 ? T.entry : T.entries}`;
     if (push) {
       const url = new URL(location.href);
       if (f === 'alle') url.searchParams.delete('art'); else url.searchParams.set('art', f);
@@ -276,19 +294,19 @@ $$('[data-player]').forEach((p) => {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     btn.disabled = true;
-    status.textContent = 'Wird gesendet …'; status.className = 'form-status';
+    status.textContent = T.sending; status.className = 'form-status';
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (res.ok) {
         form.reset();
-        status.textContent = 'Gesendet. Danke, wir melden uns.'; status.className = 'form-status ok';
+        status.textContent = T.sent; status.className = 'form-status ok';
       } else {
         const d = await res.json().catch(() => ({}));
-        status.textContent = (d.errors && d.errors[0] && d.errors[0].message) || 'Senden fehlgeschlagen. Bitte per E-Mail versuchen.';
+        status.textContent = (d.errors && d.errors[0] && d.errors[0].message) || T.failed;
         status.className = 'form-status err';
       }
     } catch {
-      status.textContent = 'Senden fehlgeschlagen. Bitte per E-Mail versuchen.';
+      status.textContent = T.failed;
       status.className = 'form-status err';
     } finally {
       btn.disabled = false;

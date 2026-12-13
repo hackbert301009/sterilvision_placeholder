@@ -35,11 +35,15 @@ Offen: Optimieren
 
 Offen: Livegang der Sprachversionen
 - [x] Sprachauswahl als Startseite (`x-default`), deutsche Website nach `de/` verschoben, alle Verweise, Sitemap, `llms.txt` angepasst, Link „Language“ im Fuß der deutschen Seite (12.12.2026)
-- [ ] Echte Seiten je Sprache (`/en/`, `/fr/`, `/es/`, `/da/`) statt `sprachen/vorschau.html?lang=…`, danach hreflang ergänzen
+- [x] Alle fünf Seiten auf Englisch, Französisch, Spanisch und Dänisch (`en/`, `fr/`, `es/`, `da/`, 13.12.2026): 20 Übersetzer und 4 Prüfer nach `UEBERSETZUNG.md`, Sprachumschalter in jedem Kopf und Mobilmenü, hreflang und canonical über `tools/sprachen.py`, Sitemap mit allen 26 Adressen, Vorschauseite entfernt
+- [ ] Wenn sich eine deutsche Seite ändert: dieselbe Änderung in `en/`, `fr/`, `es/`, `da/` nachziehen, danach `python3 tools/sprachen.py` und `python3 tools/linkcheck.py`
+- [x] Terminformular (Zoho) lädt in jeder Sprache in der eigenen Sprache (`l=de`, `l=en`, `l=fr`, `l=es`, `l=da`, 13.12.2026)
+- [x] Vorschaubild beim Teilen in jeder Sprache: `assets/og-en.jpg`, `og-fr.jpg`, `og-es.jpg`, `og-da.jpg` (Text aus `og:title` und `og:description` der Startseite), Startseiten und Kontaktseiten verweisen darauf (13.12.2026)
+- [ ] Ändert sich `og:title` oder `og:description` einer Startseite, das Vorschaubild dieser Sprache neu erzeugen
 - [x] Launcher indexierbar, `hreflang` für `de` und `x-default`, `sitemap.xml` mit `/` und `/de/`
 - [x] Datenschutzerklärung: gespeicherte Sprachwahl (Abschnitt 5, `#sprachwahl`)
 - [ ] Datenschutzerklärung: Klinik-Aufnahme nennen, Abschnitt zur Sprachwahl juristisch gegenlesen lassen
-- [ ] Unterseiten (Presse, Kontakt, Impressum, Datenschutz) führen nur zur deutschen Website, Sprachlink dort ergänzen
+- [x] Sprachumschalter auf allen Seiten
 - [ ] Mit Klinikum klären, ob der Clip vom Sichtprüfplatz öffentlich genutzt werden darf (laut Film „vom Haus freigegeben“), Bildnachweis festlegen
 - [ ] Nicht mehr genutzte Dateien aufräumen: `assets/js/hero3d.js`, `three.js` in `vendor/` (falls 3D nicht zurückkommt), `mockup/sprachen/archiv-beutel/`
 - [x] In `main` gemergt (PR #1, 12.12.2026)

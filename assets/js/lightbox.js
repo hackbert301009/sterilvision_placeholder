@@ -8,15 +8,24 @@
   const figs = [...document.querySelectorAll('figure[data-zoom]')];
   if (!figs.length || typeof HTMLDialogElement !== 'function') return;
 
+  const LB = {
+    de: { dialog: 'Bild im Vollbild', close: 'Schließen', prev: 'Vorheriges Bild', next: 'Nächstes Bild', count: (i, n) => `Bild ${i} von ${n}`, open: 'Bild im Vollbild ansehen', full: 'Vollbild' },
+    en: { dialog: 'Full-screen image', close: 'Close', prev: 'Previous image', next: 'Next image', count: (i, n) => `Image ${i} of ${n}`, open: 'View image full screen', full: 'Full screen' },
+    fr: { dialog: 'Image en plein écran', close: 'Fermer', prev: 'Image précédente', next: 'Image suivante', count: (i, n) => `Image ${i} sur ${n}`, open: 'Voir l’image en plein écran', full: 'Plein écran' },
+    es: { dialog: 'Imagen a pantalla completa', close: 'Cerrar', prev: 'Imagen anterior', next: 'Imagen siguiente', count: (i, n) => `Imagen ${i} de ${n}`, open: 'Ver imagen a pantalla completa', full: 'Pantalla completa' },
+    da: { dialog: 'Billede i fuld skærm', close: 'Luk', prev: 'Forrige billede', next: 'Næste billede', count: (i, n) => `Billede ${i} af ${n}`, open: 'Vis billede i fuld skærm', full: 'Fuld skærm' },
+  };
+  const L = LB[(document.documentElement.lang || 'de').slice(0, 2)] || LB.de;
+
   const dlg = document.createElement('dialog');
   dlg.className = 'lightbox';
-  dlg.setAttribute('aria-label', 'Bild im Vollbild');
+  dlg.setAttribute('aria-label', L.dialog);
   dlg.innerHTML =
     '<figure class="lb-figure"><img alt="" /><figcaption></figcaption></figure>' +
     '<p class="lb-count" aria-live="polite"></p>' +
-    '<button class="lb-btn lb-close" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
-    '<button class="lb-btn lb-prev" type="button" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>' +
-    '<button class="lb-btn lb-next" type="button" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>';
+    '<button class="lb-btn lb-close" type="button" aria-label="' + L.close + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+    '<button class="lb-btn lb-prev" type="button" aria-label="' + L.prev + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>' +
+    '<button class="lb-btn lb-next" type="button" aria-label="' + L.next + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>';
   document.body.append(dlg);
 
   const img = dlg.querySelector('img');
@@ -40,7 +49,7 @@
     cap.replaceChildren(...(fc ? fc.cloneNode(true).childNodes : []));
     const multi = set.length > 1;
     prev.hidden = next.hidden = !multi;
-    cnt.textContent = multi ? `Bild ${i + 1} von ${set.length}` : '';
+    cnt.textContent = multi ? L.count(i + 1, set.length) : '';
     if (multi) new Image().src = bigSrc(set[(i + 1) % set.length]);
   }
 
@@ -58,8 +67,8 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'zoom-btn';
-    btn.setAttribute('aria-label', 'Bild im Vollbild ansehen');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Vollbild</span>';
+    btn.setAttribute('aria-label', L.open);
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>' + L.full + '</span>';
     (f.querySelector('.photo-frame') || f).append(btn);
     btn.addEventListener('click', () => open(f, btn));
     if (link) {
