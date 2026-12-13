@@ -36,6 +36,8 @@ Alle übersetzten Seiten liegen eine Ebene tiefer, in `xx/`.
 
 - `<html lang="xx">` setzen.
 - `<title>`, `meta description`, `og:title`, `og:description`, `twitter:*`-Texte.
+- `og:image` auf Startseite und Kontaktseite: das Vorschaubild der Sprache (`https://sterilvision.de/assets/og-xx.jpg`), nie das deutsche `og.jpg`. Presse behält `og-presse.jpg` (Foto ohne Text).
+- Terminformular (Zoho): Parameter `l=` auf die Zielsprache setzen.
 - Jeder sichtbare Text, `alt`, `aria-label`, `title`, `data-title`, `placeholder`, `<option>`, Bildunterschriften, Fußzeile, Mobilmenü (außer `sv:`-Block).
 - JSON-LD: nur Textwerte (`description`, `name` von Beiträgen, wenn sinnvoll), `inLanguage` auf die Zielsprache, `url` und `@id` der Seite auf die neue Adresse (`https://sterilvision.de/en/press.html` usw.). Die `@id` der Organisation (`https://sterilvision.de/#organisation`) und der Website (`#website`) bleiben gleich.
 - `<time datetime="…">` behält das Attribut, nur der sichtbare Text wird lokal formatiert.
@@ -99,4 +101,5 @@ Eigennamen bleiben: SterilVision, Westküstenklinikum Heide (WKK), Universitäts
 ## 10. Kontaktseite
 
 - Formular: Beschriftungen, Platzhalter, Auswahlwerte, Hinweise, Einwilligungstext übersetzen. `name`, `action`, versteckte Felder bleiben. Ein Hinweis, dass Anfragen auf Deutsch oder Englisch beantwortet werden: en „We reply in German or English.“, fr „Nous répondons en allemand ou en anglais.“, es „Respondemos en alemán o en inglés.“, da „Vi svarer på tysk eller engelsk.“ (kurz, unter der Formularüberschrift).
+- Das Zoho-Formular lädt über `l=xx` in der Zielsprache.
 - Status- und Menütexte kommen aus `script.js` (Objekt `UI`) und richten sich nach `<html lang>`. Nichts daran ändern.

@@ -76,6 +76,7 @@ def alternates(page, code):
 def switcher(page, code):
     here = PAGES[page][code]
     _, name, _, title, all_label, aria = BY[code]
+    colon = '&nbsp;:' if code == 'fr' else ':'  # Französisch: geschütztes Leerzeichen vor dem Doppelpunkt
     items = []
     for c in CODES:
         cur = ' aria-current="true"' if c == code else ''
@@ -84,7 +85,7 @@ def switcher(page, code):
             f'<span class="code" aria-hidden="true">{c.upper()}</span><span>{BY[c][1]}</span>{TICK}</a></li>')
     return (
         '        <!-- sv:lang -->\n'
-        f'        <button class="lang-btn" type="button" popovertarget="lang-pop" aria-label="{aria}: {name}">{GLOBE}'
+        f'        <button class="lang-btn" type="button" popovertarget="lang-pop" aria-label="{aria}{colon} {name}">{GLOBE}'
         f'<span class="lang-btn-code" aria-hidden="true">{code.upper()}</span></button>\n'
         '        <div class="lang-pop" id="lang-pop" popover>\n'
         f'          <p class="lang-pop-title" id="lang-pop-title">{title}</p>\n'
